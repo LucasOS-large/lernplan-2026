@@ -303,6 +303,36 @@ svg .dot{fill:var(--ink)}svg .dot.acc{fill:var(--accent)}svg .dot.badd{fill:var(
 .kt-recap ol{padding-left:20px;margin:6px 0 0;display:flex;flex-direction:column;gap:5px}
 @media (max-width:620px){.kt-frow{grid-template-columns:minmax(0,1fr)}.kt-frow p{margin-bottom:6px}}
 @media (max-width:820px){.kt{padding:12px 16px 16px}}
+
+/* Exercise block (one per module) */
+.ex{border-left-color:var(--good)}
+.ex .ex-ct{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.ex-item{border:1px solid var(--line);border-radius:8px;background:var(--bg);max-width:80ch;min-width:0}
+.ex-item>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px;padding:10px 14px;flex-wrap:wrap}
+.ex-item>summary::-webkit-details-marker{display:none}
+.ex-item>summary::after{content:"+";margin-left:auto;color:var(--muted);font-weight:700}
+.ex-item[open]>summary::after{content:"−"}
+.ex-n{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--surface-2);display:inline-grid;place-items:center;font-size:12.5px;font-weight:700}
+.ex-item.solved .ex-n{background:var(--good);color:var(--on-accent)}
+.ex-t{font-weight:600;flex:1 1 220px;min-width:0}
+.ex-src{font-size:12px;color:var(--muted);flex:0 1 auto}
+.ex-item .st-yt{border:0;border-top:1px solid var(--line);border-radius:0 0 8px 8px;max-width:none}
+.st-q p{margin:0 0 6px}.st-q p:last-child{margin-bottom:0}
+.st-q ol,.st-q ul{margin:4px 0 0;padding-left:22px}
+.st-q .vt-tab,.st-sol .vt-tab{margin:6px 0;font-size:13.5px}
+.st-sol p{margin:0 0 6px}.st-sol p:last-child{margin-bottom:0}
+.ex-item .st-q{font-weight:400}
+@media (max-width:520px){.ex-src{flex-basis:100%;padding-left:34px}}
+
+.st-paper{margin:0;font-size:14px;color:var(--muted);font-style:italic}
+.st-ans-list{background:var(--surface);border-radius:6px;padding:8px 12px;margin:0 0 8px!important}
+.why{border-left-color:var(--warn)}
+.why-flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;max-width:80ch}
+.why-flow>div{flex:1 1 140px;background:var(--surface-2);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.why-flow>div b{color:var(--accent)}.why-flow>div span{font-size:13.5px}
+.why-flow>i{align-self:center;font-style:normal;color:var(--muted);font-size:18px}
+.why-tab td:first-child{white-space:nowrap;font-weight:600}
+@media (max-width:620px){.why-flow{flex-direction:column}.why-flow>i{transform:rotate(90deg)}}
 </style>
 
 <div class="wrap top">
@@ -1747,6 +1777,318 @@ const RECAP=[
  ["Separation of ownership and control creates the agency problem.","Agency costs = value lost + monitoring costs.","Monitoring (board, auditors, lenders, Wall Street Walk, takeovers) has diminishing returns.","Incentives: stock options and shares align managers with shareholders.","Investment decision (what to buy) and financing decision (how to pay) are kept apart in cash flows.","They meet in the WACC = (1 − T<sub>c</sub>)r<sub>D</sub>D/V + r<sub>E</sub>E/V."]
 ];
 </script>
+<script id="ex-data">
+const EX=[];
+/* ===== Module 1: Introduction to Corporate Finance ===== */
+EX[0]=[
+{t:"Fill in the blanks: real and financial assets",src:"Tutorial 1 · Ch. 1 Q1",
+ q:`<p>Fill each gap with one of: <i>financing, real, bonds, investment, executive airplanes, financial, capital budgeting, brand names</i>.</p><p>“Companies usually buy ___ assets. These include both tangible assets such as ___ and intangible assets such as ___. To pay for these assets, they sell ___ assets such as ___. The decision about which assets to buy is usually termed the ___ or ___ decision. The decision about how to raise the money is usually termed the ___ decision.”</p>`,
+ sol:`<p>Real → executive airplanes → brand names → financial → bonds → investment → capital budgeting → financing.</p><p>Logic: firms <b>buy real assets</b> (things that produce cash) and <b>sell financial assets</b> (claims on that cash) to pay for them.</p>`},
+{t:"Real or financial asset?",src:"Tutorial 1 · Ch. 1 Q2",
+ q:`<p>Classify each item as a real or a financial asset:</p><ol type="a"><li>A share of stock</li><li>A personal IOU</li><li>A trademark</li><li>A factory</li><li>Undeveloped land</li><li>The balance in the firm's checking account</li><li>An experienced and hard-working sales force</li></ol>`,
+ sol:`<p><b>Financial:</b> a, b, f (each is a claim on someone else's cash).</p><p><b>Real:</b> c (intangible), d, e (tangible), g (intangible: know-how of people).</p>`},
+{t:"Vocabulary: four pairs of terms",src:"Tutorial 1 · Ch. 1 Q3",
+ q:`<p>Explain the difference between: (a) real and financial assets, (b) capital budgeting and financing decisions, (c) closely held and public corporations, (d) limited and unlimited liability.</p>`,
+ sol:`<ol type="a"><li>Financial assets (shares, loans) are <b>claims</b> held by investors; firms sell them to raise cash and invest it in <b>real assets</b> (plant, equipment, patents), which can be tangible or intangible.</li><li>Capital budgeting = deciding which real assets to invest in. Financing = raising the cash for that investment.</li><li>Shares of public corporations trade on stock exchanges; closely held corporations are owned by a small group and their shares are not publicly traded.</li><li>Unlimited liability: owners are responsible for all the firm's debts (e.g. a sole proprietor). Limited liability: investors can lose their investment, but no more.</li></ol>`},
+{t:"Which statements always apply to corporations?",src:"Tutorial 1 · Ch. 1 Q4",
+ q:`<p>(a) Unlimited liability. (b) Limited life. (c) Ownership can be transferred without affecting operations. (d) Managers can be fired with no effect on ownership.</p>`,
+ o:["a and b","c and d","a and c","b and d"],c:1,
+ sol:`<p><b>c and d.</b> Corporations are separate legal persons with (potentially) unlimited life, so shares can change hands without disturbing the business and managers can be replaced without changing who owns it. Unlimited liability and limited life describe other business forms (e.g. sole proprietorships).</p>`},
+{t:"Separation of ownership and management",src:"Tutorial 1 · Ch. 1 Q5",
+ q:`<p>In most large corporations, ownership and management are separated. What are the main implications of this separation?</p>`,
+ sol:`<p><b>It makes possible:</b> limited liability, transferable ownership, a separate legal personality, and delegated, centralised professional management.</p><p><b>Benefits for investors:</b> they can diversify across many firms and enter or exit quickly → active, liquid markets.</p><p><b>Drawbacks:</b> agency problems (managers may follow their own interests); diversified shareholders monitor each firm less; the separate legal identity makes accountability harder to enforce.</p>`},
+{t:"Which goal would shareholders vote for?",src:"Tutorial 1 · Ch. 1 Q6",
+ q:`<p>A financial manager could (a) make shareholders as wealthy as possible by investing in real assets, (b) adjust the investment plan to give shareholders a particular time pattern of consumption, (c) choose high- or low-risk assets to match shareholders' risk preferences, (d) help balance shareholders' checkbooks. In well-functioning capital markets, shareholders vote for only one. Which, and why?</p>`,
+ o:["(a) Maximise shareholder wealth","(b) Time pattern of consumption","(c) Match risk preferences","(d) Balance checkbooks"],c:0,
+ sol:`<p><b>(a).</b> Shareholders can shift their consumption over time themselves by borrowing and lending, and choose their own risk by how they invest. So they only need the manager to make them as wealthy as possible.</p>`},
+{t:"Retired investor and a long-term project",src:"Tutorial 1 · Ch. 1 Q7",
+ q:`<p>Ms. E is retired and lives on her investment income. Mr. L is a young executive saving for the future. Both own shares in a company building a spaceship whose payoffs are many years away. The project has a positive NPV. Why does it also make sense for Ms. E?</p>`,
+ sol:`<p>A positive-NPV project raises the value of the firm's shares <b>today</b>. Ms. E does not have to wait for the payoffs: she can sell some of her (now more valuable) shares to finance her retirement. The capital market separates the investment decision from personal consumption timing.</p>`},
+{t:"F&amp;H: is 8&nbsp;% better than 4&nbsp;%?",src:"Tutorial 1 · Ch. 1 Q8",
+ q:`<p>F&amp;H keeps investing in a declining, risky industry and expects about 8&nbsp;% return. The CFO says this beats the 4&nbsp;% the firm earns on its cash, which is invested in short-term, almost risk-free government securities.</p><p>(a) Is a forecast 8&nbsp;% necessarily better than a safe 4&nbsp;%? (b) Is F&amp;H's opportunity cost of capital 4&nbsp;%? How should the CFO determine it?</p>`,
+ sol:`<p>(a) <b>No.</b> The 8&nbsp;% is risky; the 4&nbsp;% is safe. Returns can only be compared at the same risk.</p><p>(b) <b>No.</b> 4&nbsp;% is the opportunity cost only for risk-free investments. For the risky encabulator business, the CFO should look at the expected return on financial assets with the <b>same risk</b> as the project and use that as the cost of capital. It depends on the <b>use</b> of the money, not on where it comes from.</p>`},
+{t:"Lehman Brothers",src:"Take-home exam 2021 · Part I Q3",
+ q:`<p>Interpret this news: “When Lehman Brothers failed in 2008, no one demanded that its shareholders put up more money to cover Lehman's massive debts.” Which corporate finance concept is illustrated?</p>`,
+ sol:`<p><b>Limited liability.</b> A corporation is a separate legal entity: its debts are its own. Shareholders could lose everything they had invested in Lehman shares, but creditors could not claim their private wealth to cover the unpaid debts.</p>`},
+{t:"Is Nestlé's bank loan a financial asset for Nestlé?",src:"Take-home exam 2021 · Part I Q4",
+ q:`<p>“Nestlé borrows 5 million USD by taking a loan from a bank.” Is this a financial asset for Nestlé? Explain in a few lines.</p>`,
+ sol:`<p><b>No.</b> For Nestlé the loan is a <b>liability</b> (a financing decision: it raises cash). The financial asset belongs to the <b>bank</b>, which holds the claim on Nestlé's future repayments. Note also that a normal bank loan is not a security, because it is not traded.</p>`},
+{t:"True or false? Corporate finance basics",src:"Take-home exam 2021 · Part I Q7",
+ q:`<ol type="a"><li>Shareholders can be held personally responsible for a corporation's debts.</li><li>Some public companies can be controlled by just a handful of investors.</li><li>Corporations pay taxes and can vote.</li><li>Smart investment decisions create more value than smart financing decisions.</li><li>Buying back shares is an investment decision.</li><li>When resources are limited, the profitability index helps select among project combinations.</li><li>Risk factors that affect only one specific firm cannot be diversified away.</li><li>A bank loan is a financial security.</li></ol>`,
+ sol:`<ol type="a"><li><b>False</b> – limited liability.</li><li><b>True</b> – e.g. founders or families with large stakes.</li><li><b>False</b> – they pay taxes, but they cannot vote (they are legal persons, not citizens).</li><li><b>True</b> – value is mainly created by good real investments.</li><li><b>False</b> – it is a payout / financing decision.</li><li><b>True</b> – rank projects by PI under capital rationing.</li><li><b>False</b> – firm-specific (unique) risk <i>can</i> be diversified away.</li><li><b>False</b> – a bank loan is a financial asset, but not a tradable security.</li></ol>`}
+];
+/* ===== Module 2: Principles of Valuation ===== */
+EX[1]=[
+{t:"Opportunity cost of capital: true or false?",src:"Tutorial 1 · Ch. 2 Q1",
+ q:`<p>The opportunity cost of capital for a project…</p><ol type="a"><li>equals the interest rate at which the company can borrow.</li><li>depends on the risk of the cash flows to be valued.</li><li>depends on the rate of return shareholders can expect on their own.</li><li>equals zero if the firm has excess cash in a bank account that pays no interest.</li></ol>`,
+ sol:`<ol type="a"><li><b>False.</b> It depends on the project's risk, not on the cost of borrowing.</li><li><b>True.</b></li><li><b>True.</b> It is what shareholders could earn themselves at the same risk.</li><li><b>False.</b> Unless the project is risk-free too, the cost of capital must reflect its risk.</li></ol>`},
+{t:"Compound interest on a savings account",src:"Tutorial 1 · Ch. 2 Q3",
+ q:`<p>A bank pays 4&nbsp;% interest. You deposit $1,000 and leave it there. How much interest do you earn in (a) the first year, (b) the second year, (c) the tenth year?</p>`,
+ f:[{l:"(a) Year 1",u:"$",v:40,tol:.05},{l:"(b) Year 2",u:"$",v:41.6,tol:.05},{l:"(c) Year 10",u:"$",v:56.93,tol:.05}],
+ sol:`<p>Interest in year t = balance at the start of year t × 4&nbsp;% = 1,000 × 1.04<sup>t−1</sup> × 0.04.</p><p>(a) 1,000 × 0.04 = <b>$40</b>. (b) 1,040 × 0.04 = <b>$41.60</b>. (c) 1,000 × 1.04<sup>9</sup> × 0.04 = 1,423.31 × 0.04 = <b>$56.93</b>.</p>`},
+{t:"Leonardo's painting: rate of appreciation",src:"Tutorial 1 · Ch. 2 Q5",
+ q:`<p>In 2017 the painting <i>Salvator Mundi</i> sold for $450.3 million. In 1958 it sold for $125, equivalent to about $1,060 in 2017 prices. King Louis XII may have paid the equivalent of $575,000 (in today's prices) around 1519.</p><p>What was the annual inflation-adjusted rate of appreciation (a) between 1958 and 2017, (b) between 1519 and 2017?</p>`,
+ f:[{l:"(a) 1958–2017",u:"%",v:24.56,tol:.05},{l:"(b) 1519–2017",u:"%",v:1.35,tol:.02}],
+ sol:`<p>Solve FV = PV × (1+r)<sup>t</sup> for r: r = (FV/PV)<sup>1/t</sup> − 1.</p><p>(a) t = 59: (450,300,000 / 1,060)<sup>1/59</sup> − 1 = <b>24.56&nbsp;%</b> per year.</p><p>(b) t = 498: (450,300,000 / 575,000)<sup>1/498</sup> − 1 = <b>1.35&nbsp;%</b> per year. Small yearly rates compound into huge numbers over centuries.</p>`},
+{t:"Amazon: future value",src:"Tutorial 1 · Ch. 2 Q8",
+ q:`<p>In the five years before the end of 2016, Amazon's share price rose by 34&nbsp;% a year. If you had invested $100 at the start, how much would you have had at the end?</p>`,
+ f:[{l:"Future value",u:"$",v:432.04,tol:.1}],
+ sol:`<p>FV = 100 × 1.34<sup>5</sup> = <b>$432.04</b>.</p>`},
+{t:"Discount factor and implied interest rate",src:"Tutorial 1 · Ch. 2 Q9",
+ q:`<p>(a) If the present value of $139 is $125, what is the discount factor? (b) If the $139 is received in year 5, what is the interest rate?</p>`,
+ f:[{l:"(a) Discount factor",v:.8993,tol:.0005},{l:"(b) Interest rate",u:"%",v:2.15,tol:.02}],
+ sol:`<p>(a) DF = PV / C = 125 / 139 = <b>0.8993</b>.</p><p>(b) DF = 1/(1+r)<sup>5</sup> → (1+r)<sup>5</sup> = 139/125 = 1.112 → r = 1.112<sup>1/5</sup> − 1 = <b>2.15&nbsp;%</b>.</p>`},
+{t:"PV and NPV of a three-year project",src:"Tutorial 1 · Ch. 2 Q11",
+ q:`<p>A project produces cash flows of $432 in year 1, $137 in year 2 and $797 in year 3. The cost of capital is 15&nbsp;%. What is the PV? If the project requires an investment of $1,200, what is its NPV?</p>`,
+ f:[{l:"PV",u:"$",v:1003.28,tol:.5},{l:"NPV",u:"$",v:-196.72,tol:.5}],
+ sol:`<p>PV = ${Fr("432","1.15")} + ${Fr("137","1.15<sup>2</sup>")} + ${Fr("797","1.15<sup>3</sup>")} = 375.65 + 103.59 + 524.04 = <b>$1,003.28</b>.</p><p>NPV = 1,003.28 − 1,200 = <b>−$196.72</b> → reject.</p>`},
+{t:"PV of $100 at different dates and rates",src:"Tutorial 1 · Ch. 2 Q12",
+ q:`<p>What is the PV of $100 received in (a) year 10 at 1&nbsp;%, (b) year 10 at 13&nbsp;%, (c) year 15 at 25&nbsp;%, (d) each of years 1 through 3 at 12&nbsp;%?</p>`,
+ f:[{l:"(a)",u:"$",v:90.53,tol:.05},{l:"(b)",u:"$",v:29.46,tol:.05},{l:"(c)",u:"$",v:3.52,tol:.02},{l:"(d)",u:"$",v:240.18,tol:.1}],
+ sol:`<p>(a) 100/1.01<sup>10</sup> = <b>90.53</b>. (b) 100/1.13<sup>10</sup> = <b>29.46</b>. (c) 100/1.25<sup>15</sup> = <b>3.52</b>.</p><p>(d) Annuity: 100 × [${Fr("1","0.12")} − ${Fr("1","0.12 × 1.12<sup>3</sup>")}] = 100 × 2.4018 = <b>240.18</b>.</p><p>Lesson: a high rate and a long horizon shrink present values dramatically.</p>`},
+{t:"Office building: NPV profile and IRR",src:"Tutorial 1 · Ch. 2 Q15",
+ q:`<p>An office building costs $700,000 today, pays $30,000 after one year and $870,000 after two years. Calculate the NPV at 5&nbsp;%, 10&nbsp;% and 15&nbsp;%. At what discount rate is NPV approximately zero?</p>`,
+ f:[{l:"NPV at 5&nbsp;%",u:"$",v:117687,tol:5},{l:"NPV at 10&nbsp;%",u:"$",v:46281,tol:5},{l:"NPV at 15&nbsp;%",u:"$",v:-16068,tol:5},{l:"Rate with NPV = 0",u:"%",v:13.65,tol:.1}],
+ sol:`<p>NPV(r) = −700,000 + 30,000/(1+r) + 870,000/(1+r)<sup>2</sup>.</p><p>5&nbsp;%: <b>+117,687</b>. 10&nbsp;%: <b>+46,281</b>. 15&nbsp;%: <b>−16,068</b>.</p><p>NPV crosses zero between 10&nbsp;% and 15&nbsp;%; more precisely at about <b>13.65&nbsp;%</b> (this is the IRR). Plotting the three points shows a downward-sloping NPV curve.</p>`},
+{t:"Halcyon Lines: the bulk carrier",src:"Tutorial 1 · Ch. 2 Q16",
+ q:`<p>A new ship costs $8 million. Revenues are $5 million a year and operating costs $4 million a year (15 years). A refit costing $2 million is needed after both year 5 and year 10. After 15 years the ship is sold for scrap at $1.5 million.</p><p>(a) What is the NPV at 8&nbsp;%? (b) Halcyon could borrow the full $8 million at 4.5&nbsp;%. How does this affect the NPV?</p>`,
+ f:[{l:"(a) NPV",u:"$ million",v:-1.255,tol:.01}],
+ sol:`<p>(a) Net cash flow $1m per year for 15 years: 1 × AF(8&nbsp;%, 15) = 8.5595.</p><p>Refits: −2/1.08<sup>5</sup> − 2/1.08<sup>10</sup> = −1.3612 − 0.9264. Scrap: 1.5/1.08<sup>15</sup> = 0.4729.</p><p>NPV = −8 + 8.5595 − 1.3612 − 0.9264 + 0.4729 = <b>−$1.26 million</b> → reject.</p><p>(b) <b>Not at all.</b> The opportunity cost of capital depends on the <b>use</b> of the money (the ship's risk), not on the source. Cheap borrowing does not make a bad project good.</p>`},
+{t:"Pay $100 for 10 years, receive $100 forever",src:"Tutorial 1 &amp; Revision · Ch. 2 Q18",
+ q:`<p>An advertisement: “Pay us $100 a year for 10 years and we will pay you $100 a year thereafter in perpetuity.” If this is a fair deal, what is the interest rate?</p>`,
+ f:[{l:"Interest rate",u:"%",v:7.18,tol:.02}],
+ sol:`<p>Fair deal: PV of what you pay = PV of what you get.</p><p>PV(pay) = 100 × [1/r − 1/(r(1+r)<sup>10</sup>)]. PV(get) = perpetuity starting in year 11 = (100/r) × 1/(1+r)<sup>10</sup>.</p><p>Set equal: 1/r − 1/(r(1+r)<sup>10</sup>) = 1/(r(1+r)<sup>10</sup>) → (1+r)<sup>10</sup> = 2 → r = 2<sup>1/10</sup> − 1 = <b>7.18&nbsp;%</b>.</p>`},
+{t:"Is the perpetuity offer fair at 7&nbsp;%?",src:"Take-home exam 2021 · Part B Q2",
+ q:`<p>“Pay us $50 a year for 15 years and we will pay you $50 a year thereafter in perpetuity.” If the interest rate is 7&nbsp;%, is this a fair trade?</p>`,
+ f:[{l:"PV of your payments",u:"$",v:455.40,tol:.5},{l:"PV of what you receive",u:"$",v:258.89,tol:.5}],
+ sol:`<p>PV(pay) = 50 × AF(7&nbsp;%, 15) = 50 × 9.1079 = <b>$455.40</b>.</p><p>PV(receive) = (50 / 0.07) / 1.07<sup>15</sup> = 714.29 / 2.7590 = <b>$258.89</b>.</p><p><b>Not fair</b> for you: you give up $196.51 of value. (It would only be fair at the rate where (1+r)<sup>15</sup> = 2, i.e. about 4.73&nbsp;%.)</p>`},
+{t:"Discount factors and annuity factors",src:"Tutorial 1 · Ch. 2 Q21",
+ q:`<p>(a) If the one-year discount factor is 0.905, what is the one-year interest rate? (b) If the two-year interest rate is 10.5&nbsp;%, what is the two-year discount factor? (c) Calculate the two-year annuity factor. (d) If the PV of $10 a year for three years is $24.65, what is the three-year annuity factor? (e) From (c) and (d), calculate the three-year discount factor.</p>`,
+ f:[{l:"(a) r<sub>1</sub>",u:"%",v:10.5,tol:.02},{l:"(b) DF<sub>2</sub>",v:.819,tol:.0005},{l:"(c) AF<sub>2</sub>",v:1.724,tol:.001},{l:"(d) AF<sub>3</sub>",v:2.465,tol:.001},{l:"(e) DF<sub>3</sub>",v:.741,tol:.001}],
+ sol:`<p>(a) 1/0.905 − 1 = <b>10.5&nbsp;%</b>. (b) 1/1.105<sup>2</sup> = <b>0.819</b>. (c) AF<sub>2</sub> = DF<sub>1</sub> + DF<sub>2</sub> = 0.905 + 0.819 = <b>1.724</b>.</p><p>(d) 24.65 / 10 = <b>2.465</b>. (e) AF<sub>3</sub> = AF<sub>2</sub> + DF<sub>3</sub> → DF<sub>3</sub> = 2.465 − 1.724 = <b>0.741</b>.</p>`},
+{t:"Kangaroo Autos vs. Turtle Motors",src:"Tutorial 1 &amp; Revision · Ch. 2 Q22",
+ q:`<p>Kangaroo Autos offers “free credit” on a $10,000 car: $1,000 down, then $300 a month for 30 months. Turtle Motors gives $1,000 off the list price (you pay $9,000 now). The interest rate is 0.83&nbsp;% a month. Which is the better deal? What is the PV of Kangaroo's payments?</p>`,
+ f:[{l:"PV of Kangaroo payments",u:"$",v:8938.02,tol:2}],
+ sol:`<p>PV = 1,000 + 300 × [${Fr("1","0.0083")} − ${Fr("1","0.0083 × 1.0083<sup>30</sup>")}] = 1,000 + 300 × 26.46 = <b>$8,938.02</b>.</p><p>That is less than Turtle's $9,000, so <b>Kangaroo</b> is (slightly) the better deal.</p>`}
+];
+/* ===== Module 3: Valuation of Bonds and Stocks ===== */
+EX[2]=[
+{t:"A $1,000 bond when rates rise",src:"Textbook · Ch. 3 Q1",
+ q:`<p>A 10-year bond with face value $1,000 pays $60 interest a year. Shortly after issue, interest rates rise. What happens to (a) the coupon rate, (b) the price, (c) the yield to maturity?</p>`,
+ sol:`<p>(a) <b>Unchanged</b> at 6&nbsp;% – it is fixed in the contract. (b) The price <b>falls</b>. (c) The yield to maturity <b>rises</b> to match the new market rate.</p>`},
+{t:"Bond prices and yields: five quick questions",src:"Tutorial 2 · Ch. 3 Q3",
+ q:`<ol type="a"><li>If interest rates rise, do bond prices rise or fall?</li><li>If the yield to maturity is greater than the coupon, is the price above or below 100?</li><li>If the price exceeds 100, is the yield greater or less than the coupon?</li><li>Do high-coupon bonds sell at higher or lower prices than low-coupon bonds?</li><li>If rates change, do high-coupon bonds change proportionally more than low-coupon bonds?</li></ol>`,
+ sol:`<ol type="a"><li><b>Fall.</b> One-year 10&nbsp;% bond: at 10&nbsp;% worth 110/1.10 = 100; at 15&nbsp;% worth 110/1.15 = 95.65.</li><li><b>Below 100</b> (e.g. 95.65 above).</li><li><b>Less.</b> At 5&nbsp;% the same bond is worth 110/1.05 = 104.76.</li><li><b>Higher.</b> At 10&nbsp;%: 10&nbsp;% bond 100, 8&nbsp;% bond 108/1.10 = 98.18.</li><li><b>No.</b> Low-coupon bonds have longer durations, so they are more volatile. If r falls from 10&nbsp;% to 5&nbsp;%, a 2-year 10&nbsp;% bond rises 9.3&nbsp;%, a 2-year 5&nbsp;% bond rises 9.5&nbsp;%.</li></ol>`},
+{t:"Price of a German Bund",src:"Tutorial 2 · Ch. 3 Q4",
+ q:`<p>A 10-year German government bond has a face value of €100 and a 5&nbsp;% annual coupon. The interest rate is 6&nbsp;%. What is the bond's PV?</p>`,
+ f:[{l:"PV",u:"€",v:92.64,tol:.02}],
+ sol:`<p>PV = 5 × [${Fr("1","0.06")} − ${Fr("1","0.06 × 1.06<sup>10</sup>")}] + ${Fr("100","1.06<sup>10</sup>")} = 5 × 7.3601 + 55.84 = 36.80 + 55.84 = <b>€92.64</b>.</p><p>Below par because the coupon (5&nbsp;%) is below the market rate (6&nbsp;%).</p>`},
+{t:"Bond return over one year",src:"Tutorial 2 &amp; Revision · Ch. 3 Q10",
+ q:`<p>A 6-year government bond pays an annual 5&nbsp;% coupon and yields 3&nbsp;% (face value 1,000). (a) One year later the bond still yields 3&nbsp;%. What return did the holder earn over the 12 months? (b) What if it yields 2&nbsp;% at the end of the year?</p>`,
+ f:[{l:"(a) Return",u:"%",v:3,tol:.03},{l:"(b) Return",u:"%",v:7.49,tol:.03}],
+ sol:`<p>Price today (6 years at 3&nbsp;%): 50 × AF(3&nbsp;%, 6) + 1,000/1.03<sup>6</sup> = <b>1,108.34</b>.</p><p>(a) Price in one year (5 years left, 3&nbsp;%): <b>1,091.59</b>. r = (1,091.59 − 1,108.34 + 50) / 1,108.34 = <b>3.0&nbsp;%</b> = the yield, because the yield did not change.</p><p>(b) Price at 2&nbsp;%: 50 × AF(2&nbsp;%, 5) + 1,000/1.02<sup>5</sup> = <b>1,141.40</b>. r = (1,141.40 − 1,108.34 + 50) / 1,108.34 = <b>7.49&nbsp;%</b>. Falling yields give a capital gain on top of the coupon.</p>`},
+{t:"Durations of three securities",src:"Textbook · Ch. 3 Q13",
+ q:`<p>The interest rate is 8&nbsp;%. Calculate the durations and modified durations (volatilities) of A, B and C:</p><table class="vt-tab"><tr><th></th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr><tr><td>A</td><td>40</td><td>40</td><td>40</td></tr><tr><td>B</td><td>20</td><td>20</td><td>120</td></tr><tr><td>C</td><td>10</td><td>10</td><td>110</td></tr></table>`,
+ f:[{l:"Duration A",u:"years",v:1.949,tol:.005},{l:"Duration B",u:"years",v:2.586,tol:.005},{l:"Duration C",u:"years",v:2.742,tol:.005}],
+ sol:`<p>D = Σ t × PV(C<sub>t</sub>) / Price.</p><p><b>A:</b> PVs 37.04, 34.29, 31.75; price 103.08; D = (37.04 + 68.59 + 95.26)/103.08 = <b>1.95</b>; volatility 1.95/1.08 = 1.80.</p><p><b>B:</b> PVs 18.52, 17.15, 95.26; price 130.93; D = <b>2.59</b>; volatility 2.39.</p><p><b>C:</b> PVs 9.26, 8.57, 87.32; price 105.15; D = <b>2.74</b>; volatility 2.54.</p><p>The more of the value comes at the end (low coupon), the longer the duration.</p>`},
+{t:"Perpetual bond vs. 15-year zero",src:"Tutorial 2 · Ch. 3 Q16",
+ q:`<p>The duration of a perpetuity is (1 + yield)/yield. If each bond yields 5&nbsp;%, which has the longer duration – a perpetual bond or a 15-year zero-coupon bond? What if the yield is 10&nbsp;%?</p>`,
+ f:[{l:"Perpetuity duration at 5&nbsp;%",u:"years",v:21,tol:.01},{l:"Perpetuity duration at 10&nbsp;%",u:"years",v:11,tol:.01}],
+ sol:`<p>Zero-coupon: duration = maturity = 15 years at any yield.</p><p>At 5&nbsp;%: perpetuity 1.05/0.05 = <b>21 years</b> → the perpetuity is longer.</p><p>At 10&nbsp;%: perpetuity 1.10/0.10 = <b>11 years</b> → the zero is longer. A higher yield shortens the perpetuity's duration because distant payments weigh less.</p>`},
+{t:"A government bond and a zero",src:"Take-home exam 2021 · Part B Q3",
+ q:`<p>(1) A 6-year government bond pays a 4&nbsp;% annual coupon on a face value of $100. (2) A zero-coupon bond pays $100 at the end of 4 years. The yield is 3&nbsp;%.</p><p>(a) Calculate the price of both bonds. (c) The duration of bond 1 is 5.47. Which bond reacts more strongly to a change in yields, and why?</p>`,
+ f:[{l:"Price bond 1",u:"$",v:105.42,tol:.02},{l:"Price bond 2",u:"$",v:88.85,tol:.02}],
+ sol:`<p>(a) Bond 1: 4 × AF(3&nbsp;%, 6) + 100/1.03<sup>6</sup> = 21.67 + 83.75 = <b>$105.42</b>. Bond 2: 100/1.03<sup>4</sup> = <b>$88.85</b>.</p><p>(c) Duration of the zero = 4 years, bond 1 = 5.47 years. Modified durations: 5.47/1.03 = 5.31 and 4/1.03 = 3.88. So bond 1 reacts more strongly: a 1-point fall in yields raises its price by about 5.3&nbsp;%, the zero's by about 3.9&nbsp;%.</p>`},
+{t:"Dividend discount model: true or false?",src:"Tutorial 2 · Ch. 4 Q6",
+ q:`<ol type="a"><li>All stocks in an equivalent-risk class are priced to offer the same expected rate of return.</li><li>The value of a share equals the PV of future dividends per share.</li><li>The value of a share equals the PV of earnings per share assuming the firm does not grow, plus the NPV of future growth opportunities.</li></ol>`,
+ sol:`<p>All three are <b>true</b>.</p><p>(c) If the firm does not grow and pays out everything, P<sub>0</sub> = DIV<sub>1</sub>/r = EPS<sub>1</sub>/r. Growth opportunities add their PV on top: P<sub>0</sub> = EPS<sub>1</sub>/r + PVGO.</p>`},
+{t:"Three quick share prices",src:"Textbook / Tutorial 2 · Ch. 4 Q8–10",
+ q:`<p>(Q8) Company X will pay a $5 dividend at year-end and then sell for $110. The market capitalisation rate is 8&nbsp;%. Current price?</p><p>(Q9) Company Y does not plow back any earnings and pays a level $5 dividend forever. Its price is $40. What is the market capitalisation rate?</p><p>(Q10) Company Z's dividends grow 5&nbsp;% a year forever. Next year's dividend is $10 and the market capitalisation rate is 8&nbsp;%. Current price?</p>`,
+ f:[{l:"Price X",u:"$",v:106.48,tol:.02},{l:"Rate Y",u:"%",v:12.5,tol:.02},{l:"Price Z",u:"$",v:333.33,tol:.05}],
+ sol:`<p>X: (5 + 110)/1.08 = <b>$106.48</b>.</p><p>Y: perpetuity P = DIV/r → r = 5/40 = <b>12.5&nbsp;%</b>.</p><p>Z: Gordon: 10/(0.08 − 0.05) = <b>$333.33</b>.</p>`},
+{t:"When do r = DIV/P + g and r = EPS/P go wrong?",src:"Tutorial 2 · Ch. 4 Q16",
+ q:`<p>For each formula for the required return – (a) r = DIV<sub>1</sub>/P<sub>0</sub> + g and (b) r = EPS<sub>1</sub>/P<sub>0</sub> – give a numerical example where it gives a wrong answer and one where it works.</p>`,
+ sol:`<p><b>(a) Wrong:</b> “Hotshot” has grown 30&nbsp;% a year for 10 years; P<sub>0</sub> = 100, DIV<sub>1</sub> = 1.25 → r = 1.25&nbsp;% + 30&nbsp;% = 31.25&nbsp;%. Nonsense: no firm can grow 30&nbsp;% forever. <b>Right:</b> “Old Faithful” has grown steadily at 5&nbsp;% for decades; DIV<sub>1</sub> = 5, P<sub>0</sub> = 100 → r = 5&nbsp;% + 5&nbsp;% = 10&nbsp;%.</p><p><b>(b) Wrong:</b> Hotshot has EPS = 5 → r = 5&nbsp;% is far too low; the high price reflects growth opportunities. With PVGO = 60: 100 = 5/r + 60 → r = 12.5&nbsp;%. <b>Right:</b> Old Faithful has no growth opportunities (PVGO = 0), EPS<sub>1</sub> = 10 → r = 10/100 = 10&nbsp;%.</p>`},
+{t:"Green Company and Green Pharma",src:"Take-home exam 2021 · Part B Q1",
+ q:`<p>(a) Green Company's dividends per share will grow 6&nbsp;% a year forever. Next year's dividend is $420 and the market capitalisation rate is 9&nbsp;%. What is the stock price?</p><p>(b) Green Pharma is identical, except that its growth stops after year 4. From year 5 on it pays out all earnings as dividends. Next year's EPS is $500. What is Green Pharma's stock price? (Assume EPS grows 6&nbsp;% per year up to year 5 and then stays constant.)</p>`,
+ f:[{l:"(a) Price Green Company",u:"$",v:14000,tol:1},{l:"(b) Price Green Pharma",u:"$",v:6447.54,tol:2}],
+ sol:`<p>(a) 420 / (0.09 − 0.06) = <b>$14,000</b>.</p><p>(b) Dividends years 1–4 (payout 420/500 = 84&nbsp;%, growing 6&nbsp;%): 420, 445.20, 471.91, 500.23. PV = 385.32 + 374.72 + 364.40 + 354.37 = 1,478.81.</p><p>EPS<sub>5</sub> = 500 × 1.06<sup>4</sup> = 631.24, paid out every year from year 5 → value at year 4 = 631.24 / 0.09 = 7,013.76 → PV = 7,013.76 / 1.09<sup>4</sup> = 4,968.73.</p><p>P<sub>0</sub> = 1,478.81 + 4,968.73 = <b>$6,447.54</b>. Much lower than (a), because the growth opportunities stop.</p>`}
+];
+/* ===== Module 4: NPV, Investment Decision and Project Analysis ===== */
+EX[3]=[
+{t:"Payback, discounted payback and NPV",src:"Tutorial 2 · Ch. 5 Q2",
+ q:`<p>Cash flows ($):</p><table class="vt-tab"><tr><th>Project</th><th>C0</th><th>C1</th><th>C2</th><th>C3</th><th>C4</th><th>C5</th></tr><tr><td>A</td><td>−1,000</td><td>+1,000</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>B</td><td>−2,000</td><td>+1,000</td><td>+1,000</td><td>+4,000</td><td>+1,000</td><td>+1,000</td></tr><tr><td>C</td><td>−3,000</td><td>+1,000</td><td>+1,000</td><td>0</td><td>+1,000</td><td>+1,000</td></tr></table><p>(a) At 10&nbsp;%, which projects have a positive NPV? (b) Payback period of each? (c) Which would a 3-year payback cut-off accept? (d) Discounted payback of each? (e) Which would a 3-year discounted payback cut-off accept?</p>`,
+ f:[{l:"NPV of A",u:"$",v:-90.91,tol:.1},{l:"NPV of B",u:"$",v:4044.73,tol:.5},{l:"NPV of C",u:"$",v:39.47,tol:.1}],
+ sol:`<p>(a) NPV<sub>A</sub> = −1,000 + 909.09 = <b>−90.91</b>. NPV<sub>B</sub> = <b>+4,044.73</b>. NPV<sub>C</sub> = <b>+39.47</b>. → <b>B and C</b> are positive.</p><p>(b) Payback: A = <b>1 year</b>, B = <b>2 years</b>, C = <b>4 years</b>.</p><p>(c) Cut-off 3 years: accept <b>A and B</b>. The rule accepts A (negative NPV) and rejects C (positive NPV)!</p><p>(d) Discounted cumulative flows: A never pays back (909 &lt; 1,000). B: 909 + 826 = 1,736 after year 2, + 3,005 in year 3 → <b>3 years</b>. C: 909 + 826 + 0 + 683 = 2,418, + 621 in year 5 → <b>5 years</b>.</p><p>(e) Accept <b>only B</b>.</p>`},
+{t:"Comments on IRR and payback",src:"Tutorial 2 · Ch. 5 Q3",
+ q:`<p>Respond to: (a) “I like the IRR rule. I can use it to rank projects without having to specify a discount rate.” (b) “I like the payback rule. As long as the minimum payback period is short, the company takes no borderline projects. That reduces risk.”</p>`,
+ sol:`<p>(a) You still need a discount rate: the IRR must be <b>compared with the opportunity cost of capital</b> to decide. Ranking by IRR can also be wrong for mutually exclusive projects of different size.</p><p>(b) Payback is like using a 0&nbsp;% discount rate up to the cut-off and an infinite rate afterwards. It ignores the time value of money and all later cash flows. Risk should be handled with a <b>higher discount rate</b> for riskier cash flows, not by a short cut-off.</p>`},
+{t:"An IRR of 13&nbsp;% with a 10&nbsp;% cost of capital",src:"Tutorial 2 · Ch. 5 Q7",
+ q:`<p>You can join a project with cash flows C0 = +5,000, C1 = +4,000, C2 = −11,000. The IRR is about 13&nbsp;%, the cost of capital 10&nbsp;%. Would you accept? Calculate the NPV at 10&nbsp;%.</p>`,
+ f:[{l:"NPV at 10&nbsp;%",u:"$",v:-454.55,tol:.5}],
+ sol:`<p>NPV = 5,000 + 4,000/1.10 − 11,000/1.21 = 5,000 + 3,636.36 − 9,090.91 = <b>−$454.55</b> → <b>reject</b>.</p><p>You receive money first and pay later: this is <b>borrowing</b> at about 13&nbsp;%, more than the 10&nbsp;% opportunity cost. For a borrowing-type project the IRR rule reverses: accept only if IRR &lt; r.</p>`},
+{t:"Profitability index for mutually exclusive projects",src:"Revision · Ch. 5 Q15",
+ q:`<p>Project D: −10,000 today, +20,000 in year 1. Project E: −20,000 today, +35,000 in year 1. They are mutually exclusive; r = 10&nbsp;%. (a) Calculate the PI of each. (b) Show how the PI rule can select the better project.</p>`,
+ f:[{l:"PI of D",v:.818,tol:.002},{l:"PI of E",v:.591,tol:.002},{l:"PI of E − D",v:.364,tol:.002}],
+ sol:`<p>(a) PI = NPV/investment. NPV<sub>D</sub> = 20,000/1.1 − 10,000 = 8,181.82 → PI = <b>0.818</b>. NPV<sub>E</sub> = 35,000/1.1 − 20,000 = 11,818.18 → PI = <b>0.591</b>.</p><p>(b) Use the <b>incremental</b> project E − D: −10,000 today, +15,000 in year 1. NPV = 13,636.36 − 10,000 = 3,636.36 → PI = <b>0.364</b> &gt; 0 → the extra investment is worth it: <b>choose E</b>, even though its own PI is lower.</p>`},
+{t:"Projects A and B: NPV, payback, PI",src:"Take-home exam 2021 · Part B Q4",
+ q:`<table class="vt-tab"><tr><th></th><th>t = 0</th><th>t = 1</th><th>t = 2</th><th>t = 3</th></tr><tr><td>A</td><td>−300</td><td>180</td><td>180</td><td>–</td></tr><tr><td>B</td><td>−320</td><td>140</td><td>140</td><td>140</td></tr></table><p>(a) At 12&nbsp;%, would you accept A, B or both? (b) And at 14&nbsp;%? (c) Payback periods? (d) At 12&nbsp;%, PI of each – is the highest PI also the highest NPV? Which measure should you use?</p>`,
+ f:[{l:"NPV A at 12&nbsp;%",u:"$",v:4.21,tol:.02},{l:"NPV B at 12&nbsp;%",u:"$",v:16.26,tol:.02},{l:"NPV A at 14&nbsp;%",u:"$",v:-3.60,tol:.02},{l:"NPV B at 14&nbsp;%",u:"$",v:5.03,tol:.02}],
+ sol:`<p>(a) NPV<sub>A</sub> = −300 + 180 × AF(12&nbsp;%, 2) = −300 + 180 × 1.6901 = <b>+4.21</b>. NPV<sub>B</sub> = −320 + 140 × AF(12&nbsp;%, 3) = −320 + 140 × 2.4018 = <b>+16.26</b>. Both positive → accept both (if independent).</p><p>(b) At 14&nbsp;%: NPV<sub>A</sub> = <b>−3.60</b> → reject; NPV<sub>B</sub> = <b>+5.03</b> → accept B only. (IRR<sub>A</sub> ≈ 13.1&nbsp;%, IRR<sub>B</sub> ≈ 14.9&nbsp;%.)</p><p>(c) A: 180 + 180 = 360 ≥ 300 → 1 + 120/180 = <b>1.67 years</b>. B: 140 + 140 = 280, then 40/140 → <b>2.29 years</b>.</p><p>(d) PI<sub>A</sub> = 4.21/300 = 0.014; PI<sub>B</sub> = 16.26/320 = 0.051. Here B has both the highest PI and NPV. Use <b>NPV</b> to choose between mutually exclusive projects; use PI only when capital is rationed.</p>`}
+];
+/* ===== Module 5: Introduction to Risk and Return ===== */
+EX[4]=[
+{t:"Real returns and risk premiums, 1929–1933",src:"Tutorial 3 · Ch. 7 Q4",
+ q:`<table class="vt-tab"><tr><th>Year</th><th>Stocks</th><th>T-bills</th><th>Inflation</th></tr><tr><td>1929</td><td>−14.5&nbsp;%</td><td>4.8&nbsp;%</td><td>−0.2&nbsp;%</td></tr><tr><td>1930</td><td>−28.3&nbsp;%</td><td>2.4&nbsp;%</td><td>−6.0&nbsp;%</td></tr><tr><td>1931</td><td>−43.9&nbsp;%</td><td>1.1&nbsp;%</td><td>−9.5&nbsp;%</td></tr><tr><td>1932</td><td>−9.9&nbsp;%</td><td>1.0&nbsp;%</td><td>−10.3&nbsp;%</td></tr><tr><td>1933</td><td>57.3&nbsp;%</td><td>0.3&nbsp;%</td><td>0.5&nbsp;%</td></tr></table><p>(a) Real stock return in each year? (b) Average real return? (c) Risk premium each year? (d) Average risk premium?</p>`,
+ f:[{l:"(b) Average real return",u:"%",v:-3.82,tol:.03},{l:"(d) Average risk premium",u:"%",v:-9.78,tol:.03}],
+ sol:`<p>(a) Real = (1 + nominal)/(1 + inflation) − 1: 1929 <b>−14.33&nbsp;%</b>, 1930 <b>−23.72&nbsp;%</b>, 1931 <b>−38.01&nbsp;%</b>, 1932 <b>+0.45&nbsp;%</b>, 1933 <b>+56.52&nbsp;%</b>.</p><p>(b) Average: <b>−3.82&nbsp;%</b>.</p><p>(c) Risk premium = stock return − T-bill: −19.3, −30.7, −45.0, −10.9, +57.0&nbsp;%.</p><p>(d) Average: <b>−9.78&nbsp;%</b>. Over short periods the realised premium can be very negative; it only makes sense as a long-run average.</p>`},
+{t:"Game of chance: expected return and risk",src:"Tutorial 3 · Ch. 7 Q7",
+ q:`<p>Each play costs $100. Payoffs: $500 with probability 0.1, $100 with probability 0.5, $0 with probability 0.4. What are the expected payoff and expected rate of return? Calculate the variance and standard deviation of the rate of return.</p>`,
+ f:[{l:"Expected payoff",u:"$",v:100,tol:.01},{l:"Expected return",u:"%",v:0,tol:.01},{l:"Standard deviation",u:"%",v:141.42,tol:.05}],
+ sol:`<p>E(payoff) = 0.1 × 500 + 0.5 × 100 + 0.4 × 0 = <b>$100</b> → expected return (100 − 100)/100 = <b>0&nbsp;%</b>.</p><p>Returns: +400&nbsp;%, 0&nbsp;%, −100&nbsp;%. Variance = 0.1 × 4² + 0.5 × 0² + 0.4 × (−1)² = 1.6 + 0.4 = <b>2.0</b> (in decimals²). σ = √2 = <b>141.42&nbsp;%</b>.</p>`},
+{t:"Diversification: ten true-or-false statements",src:"Tutorial 3 · Ch. 7 Q14",
+ q:`<ol type="a"><li>Investors prefer diversified companies because they are less risky.</li><li>If stocks were perfectly positively correlated, diversification would not reduce risk.</li><li>Diversification over many assets completely eliminates risk.</li><li>Diversification works only when assets are uncorrelated.</li><li>Diversification reduces the portfolio beta.</li><li>A portfolio of stocks each with β = 1 has a beta below 1 unless returns are perfectly correlated.</li><li>A low-σ stock always contributes less to portfolio risk than a high-σ stock.</li><li>A stock's contribution to the risk of a well-diversified portfolio depends on its market risk.</li><li>A well-diversified portfolio with β = 2 is twice as risky as the market.</li><li>An undiversified portfolio with β = 2 is less than twice as risky as the market.</li></ol>`,
+ sol:`<ol type="a"><li><b>False</b> – investors prefer diversified <i>portfolios</i>; they can diversify themselves.</li><li><b>True.</b></li><li><b>False</b> – market risk remains.</li><li><b>False</b> – it works whenever ρ &lt; 1.</li><li><b>False</b> – it removes specific risk, not beta.</li><li><b>False</b> – beta is a weighted average: it stays 1.</li><li><b>False</b> – a high-σ stock may have mostly specific risk and a low beta.</li><li><b>True.</b></li><li><b>True.</b></li><li><b>False</b> – it also carries specific risk, so it is more than twice as risky.</li></ol>`},
+{t:"Hyacinth Macaw: portfolio risk for three correlations",src:"Tutorial 3 · Ch. 7 Q20",
+ q:`<p>60&nbsp;% in stock I (σ = 10&nbsp;%) and 40&nbsp;% in stock J (σ = 20&nbsp;%). Calculate the portfolio standard deviation if the correlation is (a) 1.0, (b) 0.5, (c) 0.</p>`,
+ f:[{l:"(a) ρ = 1",u:"%",v:14,tol:.02},{l:"(b) ρ = 0.5",u:"%",v:12.17,tol:.02},{l:"(c) ρ = 0",u:"%",v:10,tol:.02}],
+ sol:`<p>σ² = 0.6² × 0.1² + 0.4² × 0.2² + 2 × 0.6 × 0.4 × ρ × 0.1 × 0.2 = 0.0036 + 0.0064 + 0.0096ρ.</p><p>(a) 0.0196 → σ = <b>14&nbsp;%</b> (= weighted average). (b) 0.0148 → <b>12.17&nbsp;%</b>. (c) 0.0100 → <b>10&nbsp;%</b>.</p>`},
+{t:"A stock with a negative beta",src:"Tutorial 3 · Ch. 7 Q22",
+ q:`<p>A stock has β = −0.25. (a) How would its return change if the market rose by an extra 5&nbsp;%? If it fell by an extra 5&nbsp;%? (b) You have $1 million in a well-diversified portfolio and receive an extra $20,000. Which gives the safest overall portfolio: T-bills (β = 0), stocks with β = 1, or the β = −0.25 stock?</p>`,
+ f:[{l:"(a) Change if market +5&nbsp;%",u:"%",v:-1.25,tol:.01},{l:"(b) Portfolio beta with the β = −0.25 stock",v:.975,tol:.002}],
+ sol:`<p>(a) −0.25 × 5&nbsp;% = <b>−1.25&nbsp;%</b>; if the market falls 5&nbsp;%: <b>+1.25&nbsp;%</b>.</p><p>(b) Portfolio beta ≈ 1. T-bills: 1,000/1,020 = 0.980. β = 1 stocks: 1.0. Negative-beta stock: (1,000 × 1 + 20 × (−0.25))/1,020 = <b>0.975</b> → the <b>negative-beta stock</b> reduces market risk most.</p>`},
+{t:"Ebenezer Scrooge's portfolio",src:"Textbook · Ch. 8 Q6",
+ q:`<p>60&nbsp;% in share A (E(r) = 15&nbsp;%, σ = 20&nbsp;%), 40&nbsp;% in share B (E(r) = 20&nbsp;%, σ = 22&nbsp;%), correlation 0.5. (a) Expected return and σ of his portfolio? (b) How would the answer change if ρ were 0 or −0.5? (c) Is his portfolio better or worse than one invested entirely in A?</p>`,
+ f:[{l:"(a) Expected return",u:"%",v:17,tol:.02},{l:"(a) σ at ρ = 0.5",u:"%",v:18.08,tol:.03},{l:"(b) σ at ρ = 0",u:"%",v:14.88,tol:.03},{l:"(b) σ at ρ = −0.5",u:"%",v:10.76,tol:.03}],
+ sol:`<p>(a) E(r) = 0.6 × 15 + 0.4 × 20 = <b>17&nbsp;%</b>. σ² = 0.36 × 400 + 0.16 × 484 + 2 × 0.6 × 0.4 × 0.5 × 20 × 22 = 144 + 77.44 + 105.6 = 327.04 → σ = <b>18.08&nbsp;%</b>.</p><p>(b) ρ = 0: σ² = 221.44 → <b>14.88&nbsp;%</b>. ρ = −0.5: σ² = 115.84 → <b>10.76&nbsp;%</b>. Expected return stays 17&nbsp;%.</p><p>(c) Compared with A alone (15&nbsp;%, 20&nbsp;%), the portfolio has a <b>higher return and lower risk</b> → better, whatever the investor's risk attitude.</p>`},
+{t:"Four investments: portfolio standard deviations",src:"Textbook / Revision · Ch. 8 Q7",
+ q:`<table class="vt-tab"><tr><th></th><th>Return</th><th>σ</th></tr><tr><td>T-bills</td><td>6&nbsp;%</td><td>0</td></tr><tr><td>Stock P</td><td>10&nbsp;%</td><td>14&nbsp;%</td></tr><tr><td>Stock Q</td><td>14.5&nbsp;%</td><td>28&nbsp;%</td></tr><tr><td>Stock R</td><td>21&nbsp;%</td><td>26&nbsp;%</td></tr></table><p>(a) σ of 50&nbsp;% T-bills + 50&nbsp;% P? (b) σ of 50&nbsp;% Q + 50&nbsp;% R if correlation is (i) +1, (ii) −1, (iii) 0? (d) Q has a lower return than R but a higher σ. Is Q's price too high or R's too low?</p>`,
+ f:[{l:"(a)",u:"%",v:7,tol:.02},{l:"(b-i) ρ = +1",u:"%",v:27,tol:.02},{l:"(b-ii) ρ = −1",u:"%",v:1,tol:.02},{l:"(b-iii) ρ = 0",u:"%",v:19.10,tol:.03}],
+ sol:`<p>(a) T-bills add no risk: σ = 0.5 × 14 = <b>7&nbsp;%</b>.</p><p>(b) (i) 0.5 × 28 + 0.5 × 26 = <b>27&nbsp;%</b>. (ii) |0.5 × 28 − 0.5 × 26| = <b>1&nbsp;%</b>. (iii) √(0.25 × 784 + 0.25 × 676) = <b>19.10&nbsp;%</b>.</p><p>(d) <b>Neither necessarily.</b> The market pays only for <b>systematic</b> risk (beta), not for total risk (σ). Q may have a lot of diversifiable risk but a low beta.</p>`}
+];
+/* ===== Module 6: Portfolio Theory ===== */
+EX[5]=[
+{t:"Which portfolio would a rational investor prefer?",src:"Tutorial 3 · Ch. 8 Q1",
+ q:`<p>(a) A: r = 18&nbsp;%, σ = 20&nbsp;% vs. B: r = 14&nbsp;%, σ = 20&nbsp;%. (b) A: r = 15&nbsp;%, σ = 18&nbsp;% vs. B: r = 14&nbsp;%, σ = 8&nbsp;%. (c) A: r = 14&nbsp;%, σ = 16&nbsp;% vs. B: r = 14&nbsp;%, σ = 10&nbsp;%.</p>`,
+ o:["A, A, A","A, B, B","B, A, B","A, it depends, B"],c:1,
+ sol:`<p>(a) <b>A</b>: more return at the same risk. (b) <b>B</b> is preferred by most: only 1&nbsp;% less return but far less risk – much more return per unit of risk (and with borrowing at r<sub>f</sub> it is definitely better). (c) <b>B</b>: same return, less risk.</p>`},
+{t:"Figure 8.11: which diagram is wrong?",src:"Tutorial 3 · Ch. 8 Q2",
+ q:`<p>Figure 8.11 shows two shaded sets of attainable portfolios (a) and (b) in the σ–r diagram, each with points A, B and C. (a) Which diagram is incorrectly drawn and why? (b) Which is the efficient set? (c) If r<sub>f</sub> is the interest rate, where is the optimal stock portfolio?</p>`,
+ sol:`<p>(a) <b>Diagram (b)</b> is wrong: its upper edge between A and B bends the wrong way (convex). Diversification means a mix of A and B has <b>less</b> risk than the average of A and B, so the frontier must bulge to the <b>left</b>, as in (a).</p><p>(b) The efficient set is the upper-left edge <b>from A to B</b> in diagram (a).</p><p>(c) Draw the steepest line from r<sub>f</sub> that just touches the efficient edge: the tangency point is the optimal stock portfolio (highest Sharpe ratio).</p>`},
+{t:"Eight portfolios A–H",src:"Tutorial 3 &amp; 4 · Ch. 8 Q3",
+ q:`<table class="vt-tab"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr><tr><td>E(r) %</td><td>10</td><td>12.5</td><td>15</td><td>16</td><td>17</td><td>18</td><td>18</td><td>20</td></tr><tr><td>σ %</td><td>23</td><td>21</td><td>25</td><td>29</td><td>29</td><td>32</td><td>35</td><td>45</td></tr></table><p>(b) Which three are inefficient? (c) With borrowing and lending at 12&nbsp;%, which has the highest Sharpe ratio? (d) Max return at σ ≤ 25&nbsp;% without borrowing/lending? (e) Optimal strategy and max return at σ = 25&nbsp;% with borrowing/lending at 12&nbsp;%?</p>`,
+ f:[{l:"(c) Highest Sharpe ratio (value)",v:.1875,tol:.002},{l:"(d) Max return",u:"%",v:15,tol:.01},{l:"(e) Max return",u:"%",v:16.69,tol:.03}],
+ sol:`<p>(b) <b>A, D, G</b>: A is dominated by B (more return, less risk), D by E (more return, same risk), G by F (same return, less risk).</p><p>(c) Sharpe = (r − 12)/σ: B 0.024, C 0.120, D 0.138, E 0.172, <b>F 0.1875</b>, G 0.171, H 0.178 → <b>F</b>.</p><p>(d) Highest return with σ ≤ 25&nbsp;%: portfolio <b>C, 15&nbsp;%</b>.</p><p>(e) Combine F with lending: x<sub>F</sub> = 25/32 = 78.1&nbsp;% in F, 21.9&nbsp;% at 12&nbsp;%. Return = 12 + 0.781 × 6 = <b>16.69&nbsp;%</b> &gt; 15&nbsp;%.</p>`},
+{t:"Harry Markowitz: shares X and Y",src:"Tutorial 4 · Ch. 8 Q5",
+ q:`<p>X: E(r) = 12&nbsp;%, σ = 8&nbsp;%. Y: E(r) = 8&nbsp;%, σ = 5&nbsp;%. Correlation 0.2. (a) Expected return and σ of portfolios with (1) 50/50, (2) 25&nbsp;% X / 75&nbsp;% Y, (3) 75&nbsp;% X / 25&nbsp;% Y. (c) He can also borrow or lend at 5&nbsp;%. Which of the three should he hold?</p>`,
+ f:[{l:"σ of portfolio 1",u:"%",v:5.12,tol:.02},{l:"σ of portfolio 2",u:"%",v:4.59,tol:.02},{l:"σ of portfolio 3",u:"%",v:6.37,tol:.02}],
+ sol:`<p>(a) σ² = x²·64 + (1−x)²·25 + 2x(1−x)·0.2·8·5.</p><p>(1) E = 10&nbsp;%, σ = <b>5.12&nbsp;%</b>. (2) E = 9&nbsp;%, σ = <b>4.59&nbsp;%</b>. (3) E = 11&nbsp;%, σ = <b>6.37&nbsp;%</b>.</p><p>(c) Choose the highest Sharpe ratio (r − 5)/σ: (1) 0.976, (2) 0.872, (3) 0.942 → <b>portfolio 1 (50/50)</b>, then mix it with borrowing or lending to reach the desired risk.</p>`},
+{t:"Percival Hygiene: bonds, index fund, T-bills",src:"Tutorial 3 · Ch. 8 Q8",
+ q:`<p>Percival holds $10 million in corporate bonds: E(r) = 9&nbsp;%, σ = 10&nbsp;%. An index fund offers E(r) = 14&nbsp;%, σ = 16&nbsp;%. T-bills yield 6&nbsp;%. (a) Can he improve his expected return without more risk by combining the index fund and T-bills? (b) Could he do even better with 50&nbsp;% bonds and 50&nbsp;% index fund (correlation +0.1)?</p>`,
+ f:[{l:"(a) Return at σ = 10&nbsp;%",u:"%",v:11,tol:.02},{l:"(b) Return 50/50",u:"%",v:11.5,tol:.02},{l:"(b) σ 50/50",u:"%",v:9.85,tol:.03}],
+ sol:`<p>(a) For σ = 10&nbsp;%, put 10/16 = 62.5&nbsp;% in the index and 37.5&nbsp;% in T-bills: E(r) = 6 + 0.625 × 8 = <b>11&nbsp;%</b> &gt; 9&nbsp;% at the same risk. <b>Yes.</b></p><p>(b) 50/50: E(r) = <b>11.5&nbsp;%</b>; σ = √(0.25 × 100 + 0.25 × 256 + 2 × 0.25 × 0.1 × 10 × 16) = √97 = <b>9.85&nbsp;%</b>. More return and less risk → <b>even better</b>.</p>`},
+{t:"Pension fund: MVP, tangency portfolio and the best CAL",src:"Portfolio Theory II sheet · Q1",
+ q:`<p>Stock fund S: E(r) = 20&nbsp;%, σ = 30&nbsp;%. Bond fund B: E(r) = 12&nbsp;%, σ = 15&nbsp;%. ρ = 0.1. T-bills yield 8&nbsp;%.</p><p>(a) Weights, return and σ of the minimum-variance portfolio. (d) Weights, return and σ of the optimal risky (tangency) portfolio. (e) Sharpe ratio of the best CAL. (f) For an efficient portfolio with E(r) = 14&nbsp;%: its σ and the shares in T-bills, S and B. (g) σ if only S and B are used for 14&nbsp;%?</p>`,
+ f:[{l:"(a) MVP weight of S",u:"%",v:17.39,tol:.05},{l:"(a) MVP σ",u:"%",v:13.92,tol:.03},{l:"(d) Tangency weight of S",u:"%",v:45.16,tol:.05},{l:"(d) Tangency E(r)",u:"%",v:15.61,tol:.03},{l:"(d) Tangency σ",u:"%",v:16.54,tol:.03},{l:"(e) Sharpe ratio",v:.4601,tol:.002},{l:"(f) σ for 14&nbsp;%",u:"%",v:13.04,tol:.03},{l:"(g) σ without T-bills",u:"%",v:14.13,tol:.03}],
+ sol:`<p>σ<sub>SB</sub> = 0.1 × 0.3 × 0.15 = 0.0045.</p><p>(a) x<sub>S</sub> = (0.15² − 0.0045)/(0.3² + 0.15² − 2 × 0.0045) = 0.018/0.1035 = <b>17.39&nbsp;%</b>, x<sub>B</sub> = 82.61&nbsp;%. E(r) = 13.39&nbsp;%, σ = <b>13.92&nbsp;%</b>.</p><p>(d) x<sub>S</sub> = ${Fr("(0.12)(0.0225) − (0.04)(0.0045)","(0.12)(0.0225) + (0.04)(0.09) − (0.16)(0.0045)")} = <b>45.16&nbsp;%</b>, x<sub>B</sub> = 54.84&nbsp;%. E(r<sub>T</sub>) = <b>15.61&nbsp;%</b>, σ<sub>T</sub> = <b>16.54&nbsp;%</b>.</p><p>(e) (15.61 − 8)/16.54 = <b>0.4601</b>.</p><p>(f) 14 = 8 + 0.4601σ → σ = <b>13.04&nbsp;%</b>. Fraction in T: y = (14 − 8)/(15.61 − 8) = 0.7884 → T-bills 21.2&nbsp;%, S = 0.7884 × 45.16&nbsp;% = 35.6&nbsp;%, B = 0.7884 × 54.84&nbsp;% = 43.2&nbsp;%.</p><p>(g) 0.2x + 0.12(1 − x) = 0.14 → x<sub>S</sub> = 25&nbsp;%, σ = <b>14.13&nbsp;%</b>: more risk for the same return. Borrowing/lending at r<sub>f</sub> makes investors better off.</p>`},
+{t:"Equal weights for N identical, independent assets",src:"Take-home exam 2021 · Part B Q5",
+ q:`<p>A risk-averse investor can choose among N assets whose returns are independent with identical means and variances. What is the optimal portfolio? (Hint: covariances are zero; set up the Lagrangian.)</p>`,
+ sol:`<p>Portfolio variance: σ<sub>p</sub>² = Σ x<sub>i</sub>² σ² (all covariances are 0). The expected return is μ for any weights (all means are equal), so the investor just minimises variance.</p><p>Lagrangian: L = σ² Σ x<sub>i</sub>² − λ(Σ x<sub>i</sub> − 1). ∂L/∂x<sub>i</sub> = 2σ²x<sub>i</sub> − λ = 0 → every x<sub>i</sub> = λ/(2σ²), i.e. all weights equal → <b>x<sub>i</sub> = 1/N</b>.</p><p>Then σ<sub>p</sub>² = N × (1/N)² σ² = <b>σ²/N</b>: with more assets, risk goes towards zero (all risk here is diversifiable).</p>`}
+];
+/* ===== Module 7: CAPM ===== */
+EX[6]=[
+{t:"CAPM: explain or qualify",src:"Tutorial 4 · Ch. 8 Q12",
+ q:`<ol type="a"><li>Investors demand higher expected returns on stocks with more variable returns.</li><li>The CAPM predicts that a security with a beta of 0 offers a zero expected return.</li><li>An investor who puts $10,000 in T-bills and $20,000 in the market portfolio has a beta of 2.0.</li><li>Investors demand higher returns from stocks highly exposed to macroeconomic risks.</li><li>Investors demand higher returns from stocks very sensitive to stock market fluctuations.</li></ol>`,
+ sol:`<ol type="a"><li><b>False</b> – only <b>non-diversifiable</b> (market) risk is rewarded, not total variability.</li><li><b>False</b> – β = 0 earns the <b>risk-free rate</b>.</li><li><b>False</b> – β = (1/3) × 0 + (2/3) × 1 = <b>0.67</b>.</li><li><b>True</b> – macro risk cannot be diversified away.</li><li><b>True</b> – that is exactly a high beta.</li></ol>`},
+{t:"CAPM: three more true-or-false",src:"Tutorial 4 · Ch. 8 Q13",
+ q:`<ol type="a"><li>If you could find an investment with a negative beta, its expected return would be less than the interest rate.</li><li>The expected return on an investment with β = 2.0 is twice the expected return on the market.</li><li>If a stock lies below the security market line, it is undervalued.</li></ol>`,
+ sol:`<ol type="a"><li><b>True</b> in the CAPM: r = r<sub>f</sub> + β(r<sub>m</sub> − r<sub>f</sub>) &lt; r<sub>f</sub> when β &lt; 0 and the market premium is positive (e.g. 8&nbsp;% + (−0.2)(2&nbsp;%) = 7.6&nbsp;%). It can even be negative: 2&nbsp;% + (−0.8)(8&nbsp;%) = −4.4&nbsp;%.</li><li><b>False</b> – the <b>risk premium</b> doubles, not the return: r<sub>f</sub> = 8&nbsp;%, r<sub>m</sub> = 10&nbsp;% → β = 2 gives 12&nbsp;%, not 20&nbsp;%.</li><li><b>False</b> – below the SML the return is too low for its risk → <b>overvalued</b>.</li></ol>`},
+{t:"CAPM with a higher risk-free rate",src:"Tutorial 4 · Ch. 8 Q14",
+ q:`<p>The T-bill rate is 6&nbsp;% (instead of 2&nbsp;%); the expected market return stays at 9&nbsp;%. Using betas from Table 8.2: Johnson &amp; Johnson β = 0.81, the highest beta 3.01 (U.S. Steel), the lowest 0.10. (a) Expected return of J&amp;J? (b) Highest and (c) lowest expected return? (d) Would U.S. Steel offer a higher or lower return at 6&nbsp;% than at 2&nbsp;%?</p>`,
+ f:[{l:"(a) J&amp;J",u:"%",v:8.43,tol:.02},{l:"(b) Highest (β = 3.01)",u:"%",v:15.03,tol:.02},{l:"(c) Lowest (β = 0.10)",u:"%",v:6.3,tol:.02}],
+ sol:`<p>Market premium = 9 − 6 = 3&nbsp;%.</p><p>(a) 6 + 0.81 × 3 = <b>8.43&nbsp;%</b>. (b) 6 + 3.01 × 3 = <b>15.03&nbsp;%</b>. (c) 6 + 0.10 × 3 = <b>6.30&nbsp;%</b>.</p><p>(d) At 2&nbsp;%: 2 + 3.01 × 7 = 23.07&nbsp;% → at 6&nbsp;% U.S. Steel offers a <b>lower</b> return. For β &gt; 1, a higher r<sub>f</sub> (with r<sub>m</sub> fixed) lowers the required return; for β &lt; 1 it raises it.</p>`},
+{t:"Security market line with r<sub>f</sub> = 4&nbsp;%, r<sub>m</sub> = 12&nbsp;%",src:"Tutorial 4 · Ch. 8 Q15",
+ q:`<p>(b) What is the market risk premium? (c) Required return for β = 1.5? (d) An investment with β = 0.8 offers 9.8&nbsp;%. Positive NPV? (e) The market expects 11.2&nbsp;% from stock X. What is its beta?</p>`,
+ f:[{l:"(b) Market risk premium",u:"%",v:8,tol:.01},{l:"(c) Required return",u:"%",v:16,tol:.01},{l:"(d) Required return for β = 0.8",u:"%",v:10.4,tol:.01},{l:"(e) Beta of X",v:.9,tol:.005}],
+ sol:`<p>(b) 12 − 4 = <b>8&nbsp;%</b>. (c) 4 + 1.5 × 8 = <b>16&nbsp;%</b>.</p><p>(d) Required: 4 + 0.8 × 8 = <b>10.4&nbsp;%</b>. It offers only 9.8&nbsp;% → <b>negative NPV</b> (it lies below the SML).</p><p>(e) 11.2 = 4 + β × 8 → β = <b>0.9</b>.</p>`},
+{t:"Epsilon Corp.: project NPV with the CAPM",src:"Tutorial 4 · Ch. 8 Q16",
+ q:`<p>A project costs $100 million and pays $15 million a year for 10 years. The firm's existing assets have β = 1.4 (the project has the same risk). r<sub>f</sub> = 4&nbsp;%, expected market return 12&nbsp;%. What is the NPV?</p>`,
+ f:[{l:"Discount rate",u:"%",v:15.2,tol:.01},{l:"NPV",u:"$ million",v:-25.29,tol:.05}],
+ sol:`<p>r = 4 + 1.4 × (12 − 4) = <b>15.2&nbsp;%</b>.</p><p>AF(15.2&nbsp;%, 10) = 4.9808 → NPV = −100 + 15 × 4.9808 = <b>−$25.29 million</b> → reject.</p>`},
+{t:"Three-factor APT: four stocks",src:"Tutorial 4 · Ch. 8 Q17",
+ q:`<p>Factor risk premiums: GNP +5&nbsp;%, energy prices −1&nbsp;%, long-term interest rates +2&nbsp;%. r<sub>f</sub> = 7&nbsp;%. Expected return of: (a) a stock uncorrelated with all factors; (b) a stock with b = 1 on each factor; (c) a pure energy stock with b = 2 on energy only; (d) an aluminium firm with average sensitivity (b = 1) to GNP and rates but b = −1.5 on energy?</p>`,
+ f:[{l:"(a)",u:"%",v:7,tol:.01},{l:"(b)",u:"%",v:13,tol:.01},{l:"(c)",u:"%",v:5,tol:.01},{l:"(d)",u:"%",v:15.5,tol:.01}],
+ sol:`<p>r = r<sub>f</sub> + b<sub>1</sub>·5 + b<sub>2</sub>·(−1) + b<sub>3</sub>·2.</p><p>(a) <b>7&nbsp;%</b>. (b) 7 + 5 − 1 + 2 = <b>13&nbsp;%</b>. (c) 7 + 2 × (−1) = <b>5&nbsp;%</b> (below r<sub>f</sub>: it hedges energy risk). (d) 7 + 5 + (−1.5)(−1) + 2 = <b>15.5&nbsp;%</b>.</p>`},
+{t:"APT: stocks P, P² and P³ and their portfolio",src:"Textbook · Ch. 8 Q19–20",
+ q:`<p>Factor premiums: market 6.4&nbsp;%, interest rate −0.6&nbsp;%, yield spread 5.1&nbsp;%; r<sub>f</sub> = 5&nbsp;%. Exposures (b<sub>1</sub>, b<sub>2</sub>, b<sub>3</sub>): P (1.0, −2.0, −0.2), P² (1.2, 0, 0.3), P³ (0.3, 0.5, 1.0). Expected returns? Then: exposures and expected return of an equally weighted portfolio of the three?</p>`,
+ f:[{l:"P",u:"%",v:11.58,tol:.01},{l:"P²",u:"%",v:14.21,tol:.01},{l:"P³",u:"%",v:11.72,tol:.01},{l:"Equal-weighted portfolio",u:"%",v:12.50,tol:.02}],
+ sol:`<p>P: 5 + 6.4 + (−2)(−0.6) + (−0.2)(5.1) = <b>11.58&nbsp;%</b>. P²: 5 + 7.68 + 0 + 1.53 = <b>14.21&nbsp;%</b>. P³: 5 + 1.92 − 0.30 + 5.10 = <b>11.72&nbsp;%</b>.</p><p>Portfolio exposures = averages: b<sub>1</sub> = 0.833, b<sub>2</sub> = −0.5, b<sub>3</sub> = 0.367. Expected return = 5 + 0.833 × 6.4 + (−0.5)(−0.6) + 0.367 × 5.1 = <b>12.50&nbsp;%</b> (= the average of the three).</p>`},
+{t:"Fama-French: Ford, Walmart, Citigroup, Apple",src:"Textbook · Ch. 8 Q21",
+ q:`<p>r<sub>f</sub> = 2&nbsp;%; premiums: market 7&nbsp;%, size 3.2&nbsp;%, book-to-market 4.9&nbsp;%. Sensitivities (market, size, book-to-market): Ford (1.24, −0.07, 0.28), Walmart (0.41, −0.47, −0.25), Citigroup (1.52, −0.01, 0.85), Apple (1.25, −0.67, −0.72). Expected returns?</p>`,
+ f:[{l:"Ford",u:"%",v:11.83,tol:.02},{l:"Walmart",u:"%",v:2.14,tol:.02},{l:"Citigroup",u:"%",v:16.77,tol:.02},{l:"Apple",u:"%",v:5.08,tol:.02}],
+ sol:`<p>r = 2 + b<sub>m</sub>·7 + b<sub>s</sub>·3.2 + b<sub>v</sub>·4.9.</p><p>Ford: 2 + 8.68 − 0.22 + 1.37 = <b>11.83&nbsp;%</b>. Walmart: 2 + 2.87 − 1.50 − 1.23 = <b>2.14&nbsp;%</b>. Citigroup: 2 + 10.64 − 0.03 + 4.17 = <b>16.77&nbsp;%</b>. Apple: 2 + 8.75 − 2.14 − 3.53 = <b>5.08&nbsp;%</b>.</p><p>Large growth stocks (negative size and value exposures) get a lower required return than the CAPM would give.</p>`},
+{t:"APT with two factors: X, Y and Z",src:"Textbook · Ch. 8 Q25",
+ q:`<p>Sensitivities (b<sub>1</sub>, b<sub>2</sub>): X (1.75, 0.25), Y (−1.00, 2.00), Z (2.00, 1.00). Premiums: 4&nbsp;% on factor 1, 8&nbsp;% on factor 2. (a) Risk premium of each stock? (b) Buy $200 X, $50 Y, sell $150 Z: sensitivities and premium? (c) Buy $80 X, $60 Y, sell $40 Z? (d) Buy $160 X, $20 Y, sell $80 Z? (e) Two ways to build a fund with sensitivity 0.5 to factor 1 only? (f) If APT did not hold and X, Y, Z offered 8&nbsp;%, 14&nbsp;%, 16&nbsp;%, devise a zero-sensitivity investment with a positive premium.</p>`,
+ f:[{l:"(a) X",u:"%",v:9,tol:.01},{l:"(a) Y",u:"%",v:12,tol:.01},{l:"(a) Z",u:"%",v:16,tol:.01},{l:"(c) Premium",u:"%",v:8,tol:.01},{l:"(d) Premium",u:"%",v:4,tol:.01}],
+ sol:`<p>(a) X: 1.75 × 4 + 0.25 × 8 = <b>9&nbsp;%</b>; Y: −4 + 16 = <b>12&nbsp;%</b>; Z: 8 + 8 = <b>16&nbsp;%</b>.</p><p>Each package costs $100 net, so the weights are 2, 0.5, −1.5 etc.</p><p>(b) b<sub>1</sub> = 2(1.75) + 0.5(−1) − 1.5(2) = 0; b<sub>2</sub> = 2(0.25) + 0.5(2) − 1.5(1) = 0 → premium <b>0&nbsp;%</b>.</p><p>(c) b<sub>1</sub> = 0, b<sub>2</sub> = 1 → <b>8&nbsp;%</b>. (d) b<sub>1</sub> = 1, b<sub>2</sub> = 0 → <b>4&nbsp;%</b>.</p><p>(e) (1) 50&nbsp;% in portfolio (d) + 50&nbsp;% T-bills; (2) 180&nbsp;% X, 35&nbsp;% Y, −115&nbsp;% Z. Both have b<sub>1</sub> = 0.5, b<sub>2</sub> = 0 and premium <b>2&nbsp;%</b> – as APT requires.</p><p>(f) Portfolio (b) now earns 2(8) + 0.5(14) − 1.5(16) = −1&nbsp;% with zero risk. Reverse it: sell $200 X and $50 Y, buy $150 Z → +1&nbsp;% with no factor risk: an arbitrage.</p>`},
+{t:"Capital market line vs. security market line",src:"Take-home exam 2021 · Part I Q2",
+ q:`<p>What is the difference between the Capital Market Line and the Security Market Line? (max. 5 lines)</p>`,
+ sol:`<p>The <b>CML</b> plots expected return against <b>total risk σ</b>; it combines the risk-free asset with the market (tangency) portfolio and only <b>efficient portfolios</b> lie on it. Slope = Sharpe ratio of the market.</p><p>The <b>SML</b> plots expected return against <b>beta</b> (systematic risk) and holds for <b>every security and portfolio</b> in equilibrium: E(r) = r<sub>f</sub> + β(r<sub>m</sub> − r<sub>f</sub>). Slope = market risk premium.</p>`}
+];
+/* ===== Module 8: Efficient Market Hypothesis ===== */
+EX[7]=[
+{t:"Seasonal gas prices and market efficiency",src:"Take-home exam 2021 · Part I Q5",
+ q:`<p>Interpret this news: “Gas prices show a more pronounced seasonality pattern this year due to a rainy summer.” Which form of the efficient market hypothesis does this news concern?</p>`,
+ o:["Weak form","Semi-strong form","Strong form"],c:0,
+ sol:`<p><b>Weak form.</b> A seasonal pattern is a regularity in <b>past prices</b>. If it were predictable and could be traded on profitably, past prices would help forecast future prices, which contradicts weak-form efficiency. (It is consistent with efficiency if the pattern reflects real supply and demand and is already priced in, e.g. in futures.)</p>`},
+{t:"Microfund: did management really add value?",src:"Textbook · Ch. 8 Q22",
+ q:`<p>From 2008 to 2017 Microfund earned 10&nbsp;% a year on average. Its president claims this beat the market thanks to picking firms with outstanding management. The fund has a market beta of 0.9, a size beta of 1.4 and a book-to-market beta of −0.4. Over the period the average market risk premium was 10.58&nbsp;%, the size factor return 1.67&nbsp;%, the book-to-market factor return −1.20&nbsp;% and the average interest rate 0.30&nbsp;%. What return should the fund have earned given its risk? Evaluate its performance.</p>`,
+ f:[{l:"Expected return given its exposures",u:"%",v:12.64,tol:.03},{l:"Abnormal return (alpha)",u:"%",v:-2.64,tol:.03}],
+ sol:`<p>Fama-French expected return = r<sub>f</sub> + 0.9 × MRP + 1.4 × SMB − 0.4 × HML = 0.30 + 0.9 × 10.58 + 1.4 × 1.67 − 0.4 × (−1.20) = 0.30 + 9.52 + 2.34 + 0.48 = <b>12.64&nbsp;%</b>.</p><p>Alpha = 10 − 12.64 = <b>−2.64&nbsp;%</b> a year. Given the risks it took (small stocks, growth tilt), the fund actually <b>under</b>performed. This fits the evidence on the strong/semi-strong form: active funds rarely beat a fair, risk-adjusted benchmark.</p>`},
+{t:"Event study: abnormal return on announcement day",src:"Course method · event study",
+ q:`<p>A takeover is announced. On that day the target stock rises 12&nbsp;%, the market rises 1&nbsp;%. From past data, α = 0.1&nbsp;% and β = 1.1. (a) What is the abnormal return? (b) In a semi-strong efficient market, what should the abnormal returns look like on the days after the announcement?</p>`,
+ f:[{l:"(a) Abnormal return",u:"%",v:10.8,tol:.02}],
+ sol:`<p>(a) Expected return = 0.1 + 1.1 × 1 = 1.2&nbsp;%. AR = 12 − 1.2 = <b>10.8&nbsp;%</b>.</p><p>(b) About <b>zero</b>. The price should jump once, on the announcement, and then not drift. A run-up <i>before</i> the news hints at insider trading; a drift <i>after</i> it contradicts semi-strong efficiency.</p>`}
+];
+/* ===== Module 9: Agency Problems and Investment rsp. Financing Decisions ===== */
+EX[8]=[
+{t:"Why can't monitoring eliminate agency costs?",src:"Tutorial 1 · Ch. 12 Q2",
+ q:`<p>Monitoring alone can never completely eliminate agency costs in capital investment. Briefly explain why.</p>`,
+ sol:`<p>Monitoring is <b>costly</b> and has <b>diminishing returns</b>: each extra euro of monitoring saves less. Complete monitoring would also need perfect information about managers' actions, which nobody has. So some agency costs always remain; incentives (pay linked to value) are needed as well.</p>`},
+{t:"Who monitors top management?",src:"Tutorial 1 · Ch. 12 Q3",
+ q:`<p>Who monitors the top management of public U.S. corporations?</p>`,
+ sol:`<ol><li><b>Shareholders</b> – ultimately responsible; they can sell (“Wall Street Walk”) or vote.</li><li>The <b>board of directors</b>, elected by shareholders, to whom monitoring is delegated.</li><li><b>Independent auditors</b>, who check the financial statements.</li><li><b>Lenders</b> (banks), protecting their loans.</li></ol><p>Plus the threat of <b>takeover</b> by rival firms.</p>`},
+{t:"Management compensation: true or false?",src:"Tutorial 1 · Ch. 12 Q4",
+ q:`<ol type="a"><li>U.S. CEOs are paid much more than CEOs in other countries.</li><li>A large fraction of U.S. CEO pay comes from grants of restricted or performance shares.</li><li>Stock-option grants give the manager a certain number of shares delivered at annual intervals, usually over five years.</li><li>U.S. accounting rules now require the value of stock-option grants to be recognised as a compensation expense.</li></ol>`,
+ sol:`<p>(a) <b>True.</b> (b) <b>True.</b> (c) <b>False</b> – options give the <b>right, not the obligation</b>, to buy shares in the future at a fixed price. (d) <b>True.</b></p>`},
+{t:"Pay for top managers vs. plant managers",src:"Tutorial 1 · Ch. 12 Q5",
+ q:`<p>Compare typical compensation and incentive arrangements for (a) top management (CEO, CFO) and (b) plant or division managers.</p>`,
+ sol:`<p>(a) <b>Top management</b> shapes strategy and the firm's future: salary + profit sharing + <b>stock options / shares</b>, to tie pay to shareholder value.</p><p>(b) <b>Plant/division managers</b> run day-to-day operations: fixed salary + <b>bonus based on accounting measures</b> of their unit's performance. This gives an absolute standard and allows evaluating managers who are only responsible for a small part of the firm.</p><p>Goal in both cases: align managers' interests with shareholders'.</p>`},
+{t:"Stock options and the manager's share of a perk",src:"Course method · agency costs",
+ q:`<p>(a) A CEO owns 2&nbsp;% of a firm and spends $3 million of company money on a perk. How much of it does she or he bear personally? (b) The CEO also holds 50,000 options with a strike of $40. What are they worth at expiry if the share price is $47?</p>`,
+ f:[{l:"(a) CEO's own cost",u:"$",v:60000,tol:1},{l:"(b) Option payoff",u:"$",v:350000,tol:1}],
+ sol:`<p>(a) 2&nbsp;% × 3,000,000 = <b>$60,000</b>; the other shareholders bear $2.94 million – that is the agency problem.</p><p>(b) (47 − 40) × 50,000 = <b>$350,000</b>. Options reward the manager only when shareholders gain too, reducing the agency conflict.</p>`},
+{t:"Golden Fleece: company cost of capital",src:"Tutorial 4 · Ch. 9 Q5",
+ q:`<p>Golden Fleece has debt with a market value of $300,000 (yield 8&nbsp;%) and 10,000 shares at $50 (equity $500,000). Shareholders expect a 15&nbsp;% return. Ignoring taxes, what is the company cost of capital?</p>`,
+ f:[{l:"Company cost of capital",u:"%",v:12.38,tol:.02}],
+ sol:`<p>V = 300,000 + 500,000 = 800,000.</p><p>COC = 8&nbsp;% × 300/800 + 15&nbsp;% × 500/800 = 3.00&nbsp;% + 9.375&nbsp;% = <b>12.38&nbsp;%</b>.</p>`},
+{t:"After-tax WACC",src:"Tutorial 4 · Ch. 9 Q7",
+ q:`<p>A company is 40&nbsp;% financed by risk-free debt at 10&nbsp;%. The market risk premium is 8&nbsp;% and the equity beta is 0.5. Tax rate 20&nbsp;%. What is the after-tax WACC?</p>`,
+ f:[{l:"Cost of equity",u:"%",v:14,tol:.01},{l:"WACC",u:"%",v:11.6,tol:.01}],
+ sol:`<p>r<sub>E</sub> = 10 + 0.5 × 8 = <b>14&nbsp;%</b>.</p><p>WACC = (1 − 0.2) × 10&nbsp;% × 0.4 + 14&nbsp;% × 0.6 = 3.2&nbsp;% + 8.4&nbsp;% = <b>11.6&nbsp;%</b>.</p>`},
+{t:"Which debt ratio for the WACC?",src:"Tutorial 4 · Ch. 9 Q8",
+ q:`<p>Binomial Tree Farm has $5 million of bank loans. Its book equity is $6.67 million. It has 500,000 shares trading at $18. What debt ratio should it use for its WACC? Why?</p>`,
+ f:[{l:"Debt ratio D/V",u:"%",v:35.7,tol:.1}],
+ sol:`<p>Use <b>market values</b>: equity = 500,000 × 18 = $9 million. D/V = 5 / (5 + 9) = <b>35.7&nbsp;%</b>.</p><p>The WACC is the return investors require on what their claims are worth <b>today</b>, not on historical book values.</p>`},
+{t:"Does cheap borrowing change the NPV?",src:"Tutorial 1 · Ch. 2 Q16b",
+ q:`<p>A shipping company could finance a new ship entirely with a loan at 4.5&nbsp;%, while the project's opportunity cost of capital is 8&nbsp;%. Should it use 4.5&nbsp;% to compute the NPV?</p>`,
+ o:["Yes, the loan rate is the real cost of the money","No, the opportunity cost depends on the use of the funds, not on their source"],c:1,
+ sol:`<p><b>No.</b> Investment and financing decisions are kept apart: the discount rate reflects the <b>risk of the project</b> (8&nbsp;%). Financing flows (loan, interest, repayment) are not project cash flows. Cheap debt does not make a negative-NPV project good.</p>`},
+{t:"Ethical dilemmas and governance",src:"Tutorial 1 · Ch. 1 Q10",
+ q:`<p>Suggest an important ethical dilemma companies may face. What principles and mechanisms should guide their decisions?</p>`,
+ sol:`<p>Answers vary, e.g. a manager hiding bad news to protect a bonus, or cutting safety spending to hit short-term earnings.</p><p>Mechanisms of good governance: laws protecting outside investors from self-dealing; disclosure and accounting standards; monitoring by banks and boards; the threat of takeover; compensation tied to earnings and share price. Guiding principle: act in the long-run interest of shareholders without harming others through deception.</p>`}
+];
+</script>
 <script>
 const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
 const $=(s,r=document)=>r.querySelector(s);
@@ -1979,7 +2321,7 @@ function renderPath(){
       <p class="merk"><b>Remember:</b> ${c.m}</p>
       <div class="row"><div class="row"><button class="btn" data-act="prev" ${first?"disabled":""}>Back</button><button class="btn ghost" data-act="cards">Practise module ${ui.mod+1} cards</button></div>
       <div class="row">${done?`<button class="btn ghost" data-act="undo">Mark as open</button>`:""}<button class="btn primary" data-act="next">${done?(last?"Done":"Next"):(last?"Got it":"Got it, next")}</button></div></div>
-    </article>${vtBox(c.k,c.t,first,done,last)}${ktBox(c.k,c.t,ui.mod,ui.chunk)}</div>
+    </article>${whyBox(ui.mod)}${vtBox(c.k,c.t,first,done,last)}${ktBox(c.k,c.t,ui.mod,ui.chunk)}${exBox(ui.mod)}</div>
   </div>`;
   const strip=$("#v-lernpfad .mods"),cur=strip&&strip.querySelector('[aria-current="true"]');
   if(strip&&cur&&strip.scrollWidth>strip.clientWidth)strip.scrollLeft=Math.max(0,cur.offsetLeft-strip.offsetLeft-8);
@@ -2001,11 +2343,54 @@ function stFor(k){return(typeof ST!=="undefined"&&ST[k])||null}
 function stInner(k){const s=stFor(k);if(!s)return"";let h="";
   if(s.fd&&s.fd.length)h+=`<h4 class="st-h">Formula decoded</h4>`+s.fd.map(d=>`<div class="st-fd"><div class="fx">${d.f}</div>${d.sym?`<dl class="vt-gloss">${d.sym.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>`:""}${d.say?`<p><b>In words:</b> ${d.say}</p>`:""}${d.why?`<p><b>Why it is built this way:</b> ${d.why}</p>`:""}</div>`).join("");
   if(s.ex)h+=`<h4 class="st-h">Worked example</h4><div class="st-ex"><p class="st-q">${s.ex.q}</p><ol class="st-steps">${s.ex.s.map(x=>`<li>${x}</li>`).join("")}</ol><p class="st-ans"><b>Answer:</b> ${s.ex.a}</p></div>`;
-  if(s.yt){const y=s.yt;
-    const inp=y.f?`<div class="st-fields">${y.f.map((f,i)=>`<label><span>${f.l}</span><span class="st-in"><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" data-yi="${i}" aria-label="${esc(f.l.replace(/<[^>]+>/g,""))}">${f.u?`<em>${f.u}</em>`:""}</span></label>`).join("")}</div>`
-      :`<div class="st-opts">${y.o.map((o,i)=>`<button type="button" class="st-opt" data-yo="${i}">${o}</button>`).join("")}</div>`;
-    h+=`<h4 class="st-h">Your turn</h4><div class="st-yt" data-yt="${k}"><span class="tag">Practice question</span><p class="st-q">${y.q}</p>${inp}<div class="st-act">${y.f?`<button type="button" class="btn primary" data-ycheck>Check</button>`:""}<button type="button" class="btn" data-ysol>Show solution</button><span class="verdict" aria-live="polite"></span></div><div class="st-sol" hidden>${y.sol}</div></div>`}
+  if(s.yt)h+=`<h4 class="st-h">Your turn</h4>`+ytHtml(k,s.yt,`<span class="tag">Practice question</span>`);
   return h}
+function ytHtml(k,y,tag){
+  const paper=!y.o,isEx=k.startsWith("x:");
+  const fmtV=v=>Number(v).toLocaleString("en",{maximumFractionDigits:4});
+  const ans=y.f?`<p class="st-ans-list"><b>Answers:</b> ${y.f.map(f=>`${f.l} = <b>${f.u==="$"||f.u==="€"?f.u+" "+fmtV(f.v):fmtV(f.v)+(f.u?(f.u==="%"?"&nbsp;%":" "+f.u):"")}</b>`).join(" · ")}</p>`:"";
+  const opts=y.o?`<div class="st-opts">${y.o.map((o,i)=>`<button type="button" class="st-opt" data-yo="${i}">${o}</button>`).join("")}</div>`:"";
+  const note=paper?`<p class="st-paper">✎ ${y.f?"Calculate this on paper":"Answer this on paper"}, then open the solution and compare.</p>`:"";
+  return`<div class="st-yt" data-yt="${k}">${tag||""}<div class="st-q">${y.q}</div>${note}${opts}<div class="st-act"><button type="button" class="btn${paper?" primary":""}" data-ysol>Show solution</button>${isEx&&paper?`<button type="button" class="btn ghost" data-ydone hidden>I got it right ✓</button>`:""}<span class="verdict" aria-live="polite"></span></div><div class="st-sol" hidden>${ans}${y.sol}</div></div>`}
+function getYt(k){if(k.startsWith("x:")){const p=k.split(":");return EX[+p[1]][+p[2]]}return stFor(k).yt}
+let exOpen=true;try{exOpen=localStorage.getItem("cf-ex-open")!=="0"}catch(e){}
+
+let whyOpen=true;try{whyOpen=localStorage.getItem("cf-why-open")!=="0"}catch(e){}
+function whyBox(mi){if(mi!==0)return"";
+  return`<details class="vt why"${whyOpen?" open":""}><summary><div><span class="eyebrow">Before you start · the big picture</span><h3>Why do we need all these calculations?</h3></div><span class="tg"></span></summary><div class="vt-body">
+<div class="vt-plain"><b>In plain words:</b> Corporate finance is about <b>decisions</b>: Should we build this factory? Should we borrow or issue shares? Is this share cheap or expensive? Every decision means giving up money <b>today</b> for <b>uncertain</b> money <b>later</b>. Gut feeling can't compare those two. The calculations in this course are the tools that turn “money later, with risk” into “value today”, so that you can compare it with the cost today and decide.</div>
+<h4>The one idea behind (almost) every formula</h4>
+<div class="why-flow"><div><b>1. Cash flows</b><span>How much money, and when?</span></div><i>→</i><div><b>2. Discount rate</b><span>How risky is it? What could I earn elsewhere?</span></div><i>→</i><div><b>3. Present value</b><span>What is it worth today?</span></div><i>→</i><div><b>4. Decision</b><span>Is the value higher than the cost? (NPV &gt; 0)</span></div></div>
+<p>The goal of the firm is to <b>maximise shareholder wealth</b> (step 3 of this module). The only way to know whether a decision does that is to measure its value in today's money. That is what the calculations do.</p>
+<h4>Why not just add up the money?</h4>
+<div class="vt-ex">A machine costs €100,000 and brings in €30,000 a year for 4 years.<br>
+<b>Without finance:</b> 4 × 30,000 = 120,000 &gt; 100,000 → “profit of €20,000, buy it!”<br>
+<b>With finance</b> (investors could earn 10&nbsp;% elsewhere at the same risk): PV = 30,000 × 3.1699 = €95,096 → NPV = <b>−€4,904</b>.<br>
+The machine actually <b>destroys</b> value: the same €100,000 invested in the capital market would have produced more. Simply adding money from different years gives the wrong answer.</div>
+<h4>What each calculation in the course is for</h4>
+<table class="vt-tab why-tab"><tr><th>Module</th><th>What you calculate</th><th>The question it answers</th></tr>
+<tr><td>2 Valuation</td><td>Present value, discount factor, NPV, annuities</td><td>What is money in the future worth today? Is a project worth more than it costs?</td></tr>
+<tr><td>3 Bonds &amp; stocks</td><td>Bond prices, yields, duration, dividend discount model</td><td>What is a security worth? What return do investors demand? How risky is a bond when rates change?</td></tr>
+<tr><td>4 NPV &amp; projects</td><td>Cash flows, IRR, payback, profitability index</td><td>Which projects should we take, and which first if money is limited?</td></tr>
+<tr><td>5 Risk &amp; return</td><td>Expected return, σ, covariance, correlation, beta</td><td>How risky is an investment, and how much risk disappears by diversifying?</td></tr>
+<tr><td>6 Portfolio theory</td><td>Portfolio return and risk, Sharpe ratio, efficient frontier</td><td>What is the best mix of investments for a given risk?</td></tr>
+<tr><td>7 CAPM</td><td>r = r<sub>f</sub> + β(r<sub>m</sub> − r<sub>f</sub>)</td><td>Which discount rate is right for a project with this risk?</td></tr>
+<tr><td>8 Efficient markets</td><td>Abnormal returns</td><td>Can we trust market prices, or can someone beat the market?</td></tr>
+<tr><td>9 Agency &amp; financing</td><td>WACC, incentive pay</td><td>How do financing and investment fit together? How do we make managers act for the owners?</td></tr></table>
+<h4>Why you need this for the exam (and later)</h4>
+<ul><li>About half of the exam is calculation (bonds, portfolios, NPV, CAPM). The theory questions ask you to <b>explain</b> what the numbers mean, e.g. the discount factor or the SML.</li>
+<li>In practice, every investment proposal, company valuation and fund comparison uses exactly these tools: banks, consulting, controlling and start-up financing all speak this language.</li>
+<li>Tip: whenever you calculate something, ask yourself which of the four steps above you are doing. Then the formulas stop being separate things to memorise.</li></ul>
+</div></details>`}
+function exBox(mi){const L=typeof EX!=="undefined"&&EX[mi];if(!L||!L.length)return"";S.ex=S.ex||{};
+  const done=L.filter((_,i)=>S.ex[`x:${mi}:${i}`]).length;
+  return`<details class="vt ex"${exOpen?" open":""}><summary><div><span class="eyebrow">Practice · tutorials, textbook &amp; past exam</span><h3>Exercises: Module ${mi+1}</h3><span class="ex-ct">${L.length} exercises · ${done} solved</span></div><span class="tg"></span></summary><div class="vt-body">
+  <p class="vt-cap">Exercises from your tutorial sheets, the textbook problem sets and the 2021 take-home exam, with full solutions. Try each one first, then open the solution. Work out calculations and drawings on paper, then open the solution and compare. Tap “I got it right” to mark an exercise as solved (green number).</p>
+  ${L.map((x,i)=>{const k=`x:${mi}:${i}`;return`<details class="ex-item${S.ex[k]?" solved":""}"><summary><span class="ex-n">${i+1}</span><span class="ex-t">${x.t}</span><span class="ex-src">${x.src}</span></summary>${ytHtml(k,x)}</details>`}).join("")}
+  </div></details>`}
+function exSolved(box){const k=box.dataset.yt;if(!k.startsWith("x:"))return;S.ex=S.ex||{};if(!S.ex[k]){S.ex[k]=1;save()}
+  const it=box.closest(".ex-item");if(it)it.classList.add("solved");const ex=box.closest(".ex"),ct=ex&&ex.querySelector(".ex-ct");
+  if(ct)ct.textContent=`${ex.querySelectorAll(".ex-item").length} exercises · ${ex.querySelectorAll(".ex-item.solved").length} solved`}
 function ktBox(k,title,mi,ci){const s=stFor(k),kt=s&&s.kt,rc=ci===MODS[mi].c.length-1&&typeof RECAP!=="undefined"&&RECAP[mi];
   if(!kt&&!rc)return"";let h=`<section class="kt"><div><span class="eyebrow">Memorise this</span><h3>Key takeaways: ${title}</h3></div>`;
   if(kt){h+=`<ul class="kt-pts">${kt.p.map(x=>`<li>${x}</li>`).join("")}</ul>`;
@@ -2018,21 +2403,22 @@ function stNum(v){v=String(v).trim().replace(/[\s'’%€$]/g,"").replace(/−/g
   if(c>=0&&d>=0)v=c>d?v.replace(/\./g,"").replace(",","."):v.replace(/,/g,"");
   else if(c>=0)v=/^-?\d{1,3}(,\d{3})+$/.test(v)?v.replace(/,/g,""):v.replace(",",".");
   return /^-?\d*\.?\d+$/.test(v)?parseFloat(v):NaN}
-function stCheck(box){const y=stFor(box.dataset.yt).yt;let ok=0,empty=0;
+function stCheck(box){const y=getYt(box.dataset.yt);let ok=0,empty=0;
   box.querySelectorAll("[data-yi]").forEach(inp=>{const f=y.f[+inp.dataset.yi],n=stNum(inp.value);inp.classList.remove("right","wrong");
     if(isNaN(n)){empty++;return}const tol=f.tol!=null?f.tol:Math.max(Math.abs(f.v)*0.01,0.01);
     if(Math.abs(n-f.v)<=tol+1e-9){inp.classList.add("right");ok++}else inp.classList.add("wrong")});
   const v=box.querySelector(".verdict"),n=y.f.length;
   if(empty===n){v.className="verdict mid";v.textContent="Type your answer first.";return}
-  v.className="verdict "+(ok===n?"ok":"no");v.textContent=ok===n?"Correct, well done!":`${ok} of ${n} correct. Fix the red field${n-ok>1?"s":""} or open the solution.`}
+  v.className="verdict "+(ok===n?"ok":"no");v.textContent=ok===n?"Correct, well done!":`${ok} of ${n} correct. Fix the red field${n-ok>1?"s":""} or open the solution.`;if(ok===n)exSolved(box)}
 $("#v-lernpfad").addEventListener("click",e=>{const box=e.target.closest(".st-yt");if(!box)return;
   if(e.target.closest("[data-ycheck]"))stCheck(box);
-  const sb=e.target.closest("[data-ysol]");if(sb){const sol=box.querySelector(".st-sol");sol.hidden=!sol.hidden;sb.textContent=sol.hidden?"Show solution":"Hide solution"}
-  const ob=e.target.closest("[data-yo]");if(ob){const y=stFor(box.dataset.yt).yt,i=+ob.dataset.yo;
+  const sb=e.target.closest("[data-ysol]");if(sb){const sol=box.querySelector(".st-sol");sol.hidden=!sol.hidden;sb.textContent=sol.hidden?"Show solution":"Hide solution";const dn=box.querySelector("[data-ydone]");if(dn&&!sol.hidden)dn.hidden=false}
+  const db=e.target.closest("[data-ydone]");if(db){exSolved(box);db.textContent="Solved ✓";db.disabled=true}
+  const ob=e.target.closest("[data-yo]");if(ob){const y=getYt(box.dataset.yt),i=+ob.dataset.yo;if(i===y.c)exSolved(box);
     box.querySelectorAll("[data-yo]").forEach(b=>b.classList.remove("right","wrong"));ob.classList.add(i===y.c?"right":"wrong");
     const v=box.querySelector(".verdict");v.className="verdict "+(i===y.c?"ok":"no");v.textContent=i===y.c?"Correct, well done!":"Not quite. Try again or open the solution."}});
 $("#v-lernpfad").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".st-yt [data-yi]")){e.preventDefault();stCheck(e.target.closest(".st-yt"))}});
-document.addEventListener("toggle",e=>{if(e.target.classList?.contains("vt")){vtOpen=e.target.open;try{localStorage.setItem("cf-vt-open",vtOpen?"1":"0")}catch(err){}}},true);
+document.addEventListener("toggle",e=>{if(e.target.classList?.contains("why")){whyOpen=e.target.open;try{localStorage.setItem("cf-why-open",whyOpen?"1":"0")}catch(err){}return}if(e.target.classList?.contains("ex")){exOpen=e.target.open;try{localStorage.setItem("cf-ex-open",exOpen?"1":"0")}catch(err){}return}if(e.target.classList?.contains("vt")){vtOpen=e.target.open;try{localStorage.setItem("cf-vt-open",vtOpen?"1":"0")}catch(err){}}},true);
 document.addEventListener("click",e=>{
   const z=e.target.closest("[data-zoom]");
   if(z){const f=VTIMG[z.dataset.zoom];const d=document.createElement("div");d.className="lb";d.setAttribute("role","dialog");d.innerHTML=`<img src="${f.s}" alt="Enlarged figure">`;d.addEventListener("click",()=>d.remove());document.body.appendChild(d);return}
