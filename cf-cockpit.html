@@ -365,6 +365,54 @@ svg .dot{fill:var(--ink)}svg .dot.acc{fill:var(--accent)}svg .dot.badd{fill:var(
 .fs-sec:not([open])>summary .tg::after{content:"Show"}
 .fs-sec[open]{gap:12px}
 .fs-h{font-size:17px;margin:0 0 10px}
+
+.ef-panel{border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:var(--r);background:var(--surface);margin-bottom:14px;min-width:0}
+.ef-panel>summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ef-panel>summary::-webkit-details-marker{display:none}
+.ef-panel>summary h3{font-size:17px;margin:0}
+.ef-panel>summary .eyebrow{display:block;margin-bottom:2px}
+.ef-panel>summary .tg{font-size:13px;color:var(--muted);white-space:nowrap}
+.ef-panel[open]>summary .tg::after{content:"Hide"}
+.ef-panel:not([open])>summary .tg::after{content:"Show"}
+.ef-body{padding:2px 16px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ef-w{display:flex;gap:4px;max-width:80ch}
+.ef-w>div{background:var(--accent-soft);border-radius:6px;padding:6px 8px;display:flex;flex-direction:column;min-width:0;font-size:12.5px;line-height:1.3}
+.ef-w b{font-family:var(--f-mono);font-size:15px;color:var(--accent)}
+.ef-g{border-radius:8px;padding:10px 14px;max-width:80ch;display:flex;flex-direction:column;gap:6px}
+.ef-g h4{margin:0;font-size:15px}
+.ef-g ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:3px}
+.ef-g p{margin:0;font-size:14px}
+.ef-g.ef-sure{background:var(--good-soft)}.ef-g.ef-sure h4{color:var(--good)}
+.ef-g.ef-no{background:var(--bad-soft)}.ef-g.ef-no h4{color:var(--bad)}
+.ef-g.ef-likely{background:var(--accent-soft)}.ef-g.ef-likely h4{color:var(--accent)}
+.ef-g.ef-low{background:var(--surface-2)}.ef-g.ef-low h4{color:var(--muted)}
+.ef-links{display:flex;flex-wrap:wrap;gap:6px}
+.ef-go{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer;text-align:left;max-width:100%;overflow-wrap:anywhere}
+.ef-go:hover{border-color:var(--accent)}
+.ef-tag{margin:-4px 0 0;border-radius:8px;padding:8px 12px;font-size:14px;max-width:72ch;border-left:4px solid}
+.ef-tag .ef-l{display:block;font-weight:700;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.ef-tag.ef-sure{background:var(--good-soft);border-color:var(--good)}.ef-tag.ef-sure .ef-l{color:var(--good)}
+.ef-tag.ef-likely{background:var(--accent-soft);border-color:var(--accent)}.ef-tag.ef-likely .ef-l{color:var(--accent)}
+.ef-tag.ef-low{background:var(--surface-2);border-color:var(--line);color:var(--muted)}.ef-tag.ef-low .ef-l{color:var(--muted)}
+.ef-tag.ef-no{background:var(--bad-soft);border-color:var(--bad)}.ef-tag.ef-no .ef-l{color:var(--bad)}
+.ef-m{display:block;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-top:1px}
+.ef-m.ef-sure{color:var(--good)}.ef-m.ef-likely{color:var(--accent)}
+.ef-x{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px}
+.ef-x.ef-sure{background:var(--good-soft);color:var(--good)}.ef-x.ef-no{background:var(--bad-soft);color:var(--bad)}
+
+.vf{display:inline-block;vertical-align:middle;font-family:var(--f-body);font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 8px;margin-left:4px;white-space:nowrap}
+.vf-read{background:var(--good-soft);color:var(--good)}
+.vf-maybe{background:var(--accent-soft);color:var(--accent)}
+.vf-low{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.vf-skip{background:var(--bad-soft);color:var(--bad)}
+p.vf-n{margin:-4px 0 0;font-size:13.5px;border-left:3px solid;padding:2px 0 2px 10px;max-width:72ch}
+p.vf-n.vf-read{border-color:var(--good);background:none;color:var(--ink)}
+p.vf-n.vf-maybe{border-color:var(--accent);background:none;color:var(--ink)}
+p.vf-n.vf-low{border-color:var(--line);background:none;color:var(--muted)}
+p.vf-n.vf-skip{border-color:var(--bad);background:none;color:var(--bad)}
+.vf-sum{background:var(--surface-2);border-radius:8px;padding:10px 14px;max-width:80ch;font-size:14px}
+.vf-sum ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:6px}
+.vf-sum .vf{margin:0 6px 0 0}
 </style>
 
 <div class="wrap top">
@@ -2498,6 +2546,95 @@ function fsBox(k){const m=FSMAP[k];if(!m)return"";const rows=m.r.map(id=>FSR[id]
   return`<section class="fs"><div><span class="eyebrow">Exam formula sheet</span><h3>${rows.length?"How this looks on the Master Formula Sheet":"On the Master Formula Sheet?"}</h3></div>${m.n?`<p class="fs-note">${m.n}</p>`:""}${rows.map(x=>fsRow(x)).join("")}</section>`}
 function fsSheet(){return`<section class="fs fs-full"><div><span class="eyebrow">Handed out in the exam</span><h3>Master Formula Sheet</h3><p class="fs-c">Exactly the formulas and letters of the exam sheet, with what each letter means and how it matches the course notation further down.</p></div>${FSH.map(g=>`<details class="fs-sec"><summary><h4>${g.t}</h4><span class="tg"></span></summary>${g.r.map(x=>fsRow(x,1)).join("")}</details>`).join("")}<details class="fs-sec"><summary><h4>Notation (as printed)</h4><span class="tg"></span></summary><dl class="vt-gloss">${FSNOT.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl></details></section>`}
 </script>
+<script id="ef-data">
+/* Exam focus: what the lecturer's hints say is in / out of the exam. */
+const EFL={sure:"Sure in the exam",likely:"Likely",low:"Not named in the hints",no:"Not in the exam"};
+const EF={
+ m2c0:["sure","Bond valuation = 20 % of the exam."],
+ m2c1:["sure","Bond valuation (20 %): price ↔ yield."],
+ m2c3:["sure","Duration is part of the 40 % block “Investment &amp; Duration”."],
+ m2c4:["sure","Duration block (40 %): modified duration and ΔP/P ≈ −D<sub>mod</sub>Δr."],
+ m2c2:["likely","Feeds directly into the duration block (40 %)."],
+ n3a:["likely","Bond basics you need for bond valuation (20 %)."],
+ m1c3:["likely","Periodic yield r<sub>m</sub> = (1+r)<sup>1/m</sup> − 1 is on the formula sheet: needed for semi-annual bonds."],
+ n2b:["likely","Annuity and perpetuity: used in the bond price (annuity form) and the perpetuity duration."],
+ m1c0:["likely","Discounting is the basis of every bond and NPV calculation."],
+ n2a:["likely","Basis for everything that is calculated."],
+ m5c1:["sure","Variance-covariance matrix comes up: build σ<sub>ij</sub> = ρ<sub>ij</sub>σ<sub>i</sub>σ<sub>j</sub> for every pair."],
+ m5c2:["sure","Portfolio metrics (40 %): E(r<sub>P</sub>), σ<sub>P</sub>², single weights, also for 3 assets (3 × 3 variance)."],
+ m5c3:["sure","Minimum-variance portfolio comes up (two-fund formula). The <b>Lagrange method is not in the exam</b>: skip that part of the deep dive."],
+ m5c4:["sure","Sheet 2, Task 1 (pension fund): tangency portfolio, Sharpe ratio, CAL, split into T-bills / S / B."],
+ m5c0:["likely","Portfolio metrics (40 %): expected return and variance from states and probabilities."],
+ m6c0:["likely","Beta is on the formula sheet. Could appear as a portfolio metric."],
+ m6c1:["likely","CAPM is on the formula sheet. The Dec 2025 exam asked about the SML."],
+ m4c0:["likely","Probably the “Investment” part of the 40 % block. NPV is not on the formula sheet: learn it by heart."],
+ m4c1:["likely","Possibly part of “Investment” (40 % block)."],
+ m4c2:["likely","Probably part of “Investment” (40 % block). IRR is not on the formula sheet."],
+ m4c3:["likely","Possibly part of “Investment” (40 % block), as a theory question."],
+ m4c4:["likely","Possibly part of “Investment” (40 % block)."],
+ m1c1:["likely","NPV rule: the core of “Investment” (40 % block)."],
+ n3b:["likely","Stock valuation (ROE growth model) is on the formula sheet, but not named in the hints."],
+ m3c0:["likely","Constant growth model is on the formula sheet, but not named in the hints."],
+ m3c1:["likely","P<sub>0</sub> = Div<sub>1</sub>/(r − g) is on the formula sheet, but not named in the hints."],
+ m3c2:["likely","EPS, DPS and book value recursion are on the formula sheet, but not named in the hints."],
+ m1c2:["low","Not named in the hints."],
+ m6c2:["low","Not named in the hints. The Dec 2025 exam had a short theory question on this (sectors and beta)."],
+ m6c3:["low","Not named in the hints. The Dec 2025 exam had a short theory question on this (CAPM extensions)."],
+ m0c0:["low","Not named in the hints."],m0c1:["low","Not named in the hints."],m0c2:["low","Not named in the hints."],
+ m0c4:["low","Not named in the hints. The Dec 2025 exam had short theory questions on equity financing and buybacks."],
+ m0c3:["low","Not named in the hints. The Dec 2025 exam had a short theory question on ownership vs. control."],
+ n8a:["low","Not named in the hints."],n8b:["low","Not named in the hints."],n8c:["low","Not named in the hints."],
+ n9a:["low","Not named in the hints."],n9b:["low","Not named in the hints."]};
+/* exercise tags, matched on the source text */
+const EFX=[[/Portfolio Theory II sheet · Q1/,"sure","Sheet 2 · Task 1: comes up"],[/Exam Dec 2025 · Part II/,"sure","Exam type: calculation part"],[/Exam practice · 3 × 3/,"sure","Covariance matrix &amp; 3 × 3 variance"],[/Take-home exam 2021 · Part B Q5/,"no","Uses the Lagrangian: not in the exam (the result σ²/N is still useful)"]];
+function efTag(k){const e=EF[k];if(!e)return"";return`<p class="ef-tag ef-${e[0]}"><span class="ef-l">${EFL[e[0]]}</span> ${e[1]}</p>`}
+function efX(src){const m=EFX.find(([r])=>r.test(src));return m?`<span class="ef-x ef-${m[1]}">${m[2]}</span>`:""}
+function efMod(i){const ks=MODS[i].c.map(c=>EF[c.k]&&EF[c.k][0]);return ks.includes("sure")?"sure":ks.includes("likely")?"likely":""}
+let efOpen=true;try{efOpen=localStorage.getItem("cf-ef-open")!=="0"}catch(e){}
+function efPanel(){const L=[];MODS.forEach((m,i)=>m.c.forEach((c,j)=>{const e=EF[c.k];if(e)L.push({i,j,t:c.t,l:e[0]})}));
+ const link=x=>`<button class="ef-go" data-efgo="${x.i},${x.j}">${x.i+1}.${x.j+1} ${x.t}</button>`;
+ const grp=l=>L.filter(x=>x.l===l).map(link).join("");
+ return`<details class="ef-panel"${efOpen?" open":""}><summary><div><span class="eyebrow">From the lecturer's hints</span><h3>Exam focus: what's in, what's out</h3></div><span class="tg"></span></summary><div class="ef-body">
+ <div class="ef-w"><div style="flex:40"><b>40 %</b><span>Investment &amp; Duration</span></div><div style="flex:40"><b>40 %</b><span>Portfolio metrics</span></div><div style="flex:20"><b>20 %</b><span>Bond valuation</span></div></div>
+ <div class="ef-g ef-sure"><h4>Sure in the exam</h4><ul><li>Variance-covariance matrix</li><li>3 × 3 portfolio variance (three assets)</li><li>Calculating a single weight</li><li>Minimum-variance portfolio</li><li>Sheet 2 (Portfolio Theory II), Task 1: pension fund → Module 6 exercises</li><li>Sheet 1, Task 2 / Problem 1 “can come up” (that sheet is not in the cockpit yet)</li></ul><div class="ef-links">${grp("sure")}</div></div>
+ <div class="ef-g ef-no"><h4>Not in the exam</h4><ul><li><b>Lagrange method</b> (deriving optimal weights with a Lagrangian, the matrix solution with V<sup>−1</sup>). The MVP formula for two assets is enough.</li></ul></div>
+ <div class="ef-g ef-likely"><h4>Likely: in the weighted blocks or on the formula sheet</h4><div class="ef-links">${grp("likely")}</div></div>
+ <div class="ef-g ef-low"><h4>Not named in the hints</h4><p>The hints don't say these are out. Short theory questions are still possible: the Dec 2025 exam asked about some of them. Lower priority, not zero.</p><div class="ef-links">${grp("low")}</div></div>
+ </div></details>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-efgo]");if(!b)return;const[i,j]=b.dataset.efgo.split(",").map(Number);ui.mod=i;ui.chunk=j;renderPath();const a=document.querySelector("#v-lernpfad .chunk");if(a)a.scrollIntoView({block:"start"})});
+document.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("ef-panel")){efOpen=e.target.open;try{localStorage.setItem("cf-ef-open",efOpen?"1":"0")}catch(x){}}},true);
+/* Extra practice built for the hints: 3 × 3 covariance matrix */
+EX[5].push({t:"Three assets: covariance matrix, 3 × 3 variance and a single weight",src:"Exam practice · 3 × 3 matrix (built for the exam hints)",
+ q:`<table class="vt-tab"><tr><th></th><th>E(r)</th><th>σ</th></tr><tr><td>A</td><td>8&nbsp;%</td><td>10&nbsp;%</td></tr><tr><td>B</td><td>12&nbsp;%</td><td>20&nbsp;%</td></tr><tr><td>C</td><td>16&nbsp;%</td><td>30&nbsp;%</td></tr></table><p>Correlations: ρ<sub>AB</sub> = 0.5, ρ<sub>AC</sub> = 0.2, ρ<sub>BC</sub> = 0.4.</p><p>(a) Write down the 3 × 3 variance-covariance matrix. (b) You invest w<sub>A</sub> = 50&nbsp;% and w<sub>B</sub> = 30&nbsp;%. What is w<sub>C</sub>? (c) Expected return of the portfolio. (d) Portfolio variance and standard deviation. (e) Keep w<sub>B</sub> = 30&nbsp;%. Which w<sub>A</sub> gives an expected return of exactly 10&nbsp;%?</p>`,
+ f:[{l:"(a) σ<sub>BC</sub>",v:.024,tol:.0005},{l:"(b) w<sub>C</sub>",u:"%",v:20,tol:.01},{l:"(c) E(r<sub>P</sub>)",u:"%",v:10.8,tol:.02},{l:"(d) σ<sub>P</sub>²",v:.01678,tol:.0003},{l:"(d) σ<sub>P</sub>",u:"%",v:12.95,tol:.03},{l:"(e) w<sub>A</sub>",u:"%",v:60,tol:.01}],
+ sol:`<p>(a) Diagonal = variances σ<sub>i</sub>², off-diagonal = σ<sub>ij</sub> = ρ<sub>ij</sub>σ<sub>i</sub>σ<sub>j</sub>. The matrix is symmetric (σ<sub>AB</sub> = σ<sub>BA</sub>).</p><table class="vt-tab"><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><th>A</th><td>0.0100</td><td>0.0100</td><td>0.0060</td></tr><tr><th>B</th><td>0.0100</td><td>0.0400</td><td>0.0240</td></tr><tr><th>C</th><td>0.0060</td><td>0.0240</td><td>0.0900</td></tr></table><p>e.g. σ<sub>AB</sub> = 0.5 × 0.1 × 0.2 = 0.010, σ<sub>BC</sub> = 0.4 × 0.2 × 0.3 = <b>0.024</b>.</p><p>(b) Weights add up to 1: w<sub>C</sub> = 1 − 0.5 − 0.3 = <b>20&nbsp;%</b>.</p><p>(c) 0.5 × 8 + 0.3 × 12 + 0.2 × 16 = <b>10.8&nbsp;%</b>.</p><p>(d) σ<sub>P</sub>² = Σ Σ w<sub>i</sub>w<sub>j</sub>σ<sub>ij</sub> = 3 variance terms + 2 × 3 covariance terms:<br>0.25 × 0.01 + 0.09 × 0.04 + 0.04 × 0.09 = 0.0025 + 0.0036 + 0.0036<br>+ 2 × 0.5 × 0.3 × 0.010 + 2 × 0.5 × 0.2 × 0.006 + 2 × 0.3 × 0.2 × 0.024 = 0.0030 + 0.0012 + 0.00288<br>= <b>0.01678</b> → σ<sub>P</sub> = √0.01678 = <b>12.95&nbsp;%</b>.</p><p>(e) w<sub>C</sub> = 0.7 − w<sub>A</sub>: 8w<sub>A</sub> + 0.3 × 12 + 16(0.7 − w<sub>A</sub>) = 10 → −8w<sub>A</sub> = −4.8 → w<sub>A</sub> = <b>60&nbsp;%</b>, w<sub>C</sub> = 10&nbsp;%.</p><p><b>Tip:</b> a 3 × 3 matrix always gives 9 terms: 3 on the diagonal, 6 off it (each covariance twice, hence the factor 2).</p>`});
+</script>
+<script id="vtf-data">
+/* Exam focus inside the deep dives: one marker per section (h4). Default = the step's level from EF. */
+const VTL={read:"Exam: learn",maybe:"Maybe",low:"Low priority",skip:"Not in exam: skip"};
+const VTF={
+ m1c0:{"Safe vs. risky money":["maybe"],"Two shortcuts":["read","Perpetuity and annuity are used in bond prices."],"Step by step":["read"]},
+ m1c2:{"Return for one period":["maybe","Needed for the holding period return of a bond."]},
+ m1c3:{"Example: yearly vs. half-yearly":["read","Semi-annual coupons: exactly what r<sub>m</sub> on the formula sheet is for."],"The general rule":["read"],"Continuous compounding":["low"]},
+ m2c1:{"What makes yields higher or lower?":["maybe"],"Holding period return":["maybe"]},
+ m2c2:{"Why?":["read","Price and yield move in opposite directions."],"Interest rates and inflation":["low"],"Long bonds react more":["read","Dec 2025 exam asked exactly this (30-year vs. 3-year bond)."]},
+ m2c4:{"Formula and example":["read"],"Term structure":["low","Not named in the hints and not on the formula sheet."],"Spot rate":["low","Not named in the hints and not on the formula sheet."]},
+ m3c0:{"Why shares are harder":["low"]},
+ m4c4:{"Capital rationing":["low"],"Problem 1":["low"],"Problem 3":["low"],"Problem 4":["low"]},
+ m5c0:{"Expected return":["read","Portfolio metrics: E(r) from states and probabilities."],"Variance and standard deviation":["read"],"Full example":["read","Exactly the calculation type of the portfolio-metrics block."],"Other risk measures":["low"]},
+ m5c1:{"Risk of two shares together":["read","With 3 assets the same idea gives a 3 × 3 table: 9 boxes (3 variances + 6 covariance terms)."]},
+ m5c2:{"The picture":["maybe"]},
+ m5c3:{"Background":["low"],"The assumptions":["low"],"Many shares at once":["read","Covariance matrix and n × n variance: the 3 × 3 case comes up."],"Finding the best mix":["skip","Optimisation with the Lagrange method (x′Vx, V<sup>−1</sup>): not in the exam."],"The efficient frontier":["read","The minimum-variance portfolio P* comes up."]},
+ m6c0:{"Extra: when returns are not":["low"]},
+ n2a:{"Going forward":["read"],"Going backward":["read"]},
+ n2b:{"Perpetuity":["read","Perpetuity price and duration are on the formula sheet."],"Annuity":["read","Annuity form of the bond price."],"Growing perpetuity":["maybe"]}};
+function efLv(k){const e=EF[k];return!e?"":e[0]==="sure"?"read":e[0]==="likely"?"maybe":e[0]==="no"?"skip":"low"}
+function efVt(k,html){const def=efLv(k);if(!def)return html;const ov=VTF[k]||{},seen=[];
+ html=html.replace(/<h4( class="st-h")?>(.*?)<\/h4>/g,(m,c,t)=>{const plain=t.replace(/&amp;/g,"&");const key=Object.keys(ov).find(x=>plain.startsWith(x));const[l,n]=key?ov[key]:[def];
+  seen.push([t,l]);return`<h4${c||""}>${t} <span class="vf vf-${l}">${VTL[l]}</span></h4>${n?`<p class="vf-n vf-${l}">${n}</p>`:""}`});
+ const g=l=>seen.filter(x=>x[1]===l).map(x=>x[0]);const row=(l,t)=>{const a=g(l);return a.length?`<li><span class="vf vf-${l}">${t}</span> ${a.join(" · ")}</li>`:""};
+ return`<div class="vf-sum"><b>Exam focus in this deep dive</b><ul>${row("read","Learn")}${row("maybe","Maybe")}${row("low","Low priority")}${row("skip","Skip")}</ul></div>`+html}
+</script>
 <script>
 const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
 const $=(s,r=document)=>r.querySelector(s);
@@ -2720,12 +2857,13 @@ function renderPath(){
   const last=ui.mod===MODS.length-1&&ui.chunk===m.c.length-1,first=ui.mod===0&&ui.chunk===0;
   $("#v-lernpfad").innerHTML=`
   <div class="view-head"><h2>Learning path</h2><p>Nine modules, following the official course structure. Read one step, tick it off, move to the next.</p></div>
+  ${efPanel()}
   <div class="path">
-    <div class="panel mods">${MODS.map((x,i)=>{const d=modDone(i);return`<button class="mod${d===x.c.length?" done":""}" data-mod="${i}" aria-current="${i===ui.mod}"><span class="n">${i+1}</span><span class="nm">${x.t}</span><span class="ct">${d}/${x.c.length}</span><span class="bar"><i style="width:${d/x.c.length*100}%"></i></span></button>`}).join("")}</div>
+    <div class="panel mods">${MODS.map((x,i)=>{const d=modDone(i);return`<button class="mod${d===x.c.length?" done":""}" data-mod="${i}" aria-current="${i===ui.mod}"><span class="n">${i+1}</span><span class="nm">${x.t}${efMod(i)?`<em class="ef-m ef-${efMod(i)}">${efMod(i)==="sure"?"Exam: sure":"Exam: likely"}</em>`:""}</span><span class="ct">${d}/${x.c.length}</span><span class="bar"><i style="width:${d/x.c.length*100}%"></i></span></button>`}).join("")}</div>
     <div class="pcol"><article class="panel chunk">
       <div class="row" style="justify-content:space-between"><span class="eyebrow">Module ${ui.mod+1} · Step ${ui.chunk+1} of ${m.c.length}</span>
       <div class="steps">${m.c.map((_,j)=>`<button class="step${S.chunks[cid(ui.mod,j)]?" ok":""}" data-chunk="${j}" aria-current="${j===ui.chunk}" aria-label="Step ${j+1}"></button>`).join("")}</div></div>
-      <h3>${c.t}</h3>
+      <h3>${c.t}</h3>${efTag(c.k)}
       <ul>${c.b.map(b=>`<li>${b}</li>`).join("")}</ul>${symHtml(STS[c.k],"Letters in this step")}
       <p class="merk"><b>Remember:</b> ${c.m}</p>
       <div class="row"><div class="row"><button class="btn" data-act="prev" ${first?"disabled":""}>Back</button><button class="btn ghost" data-act="cards">Practise module ${ui.mod+1} cards</button></div>
@@ -2745,7 +2883,7 @@ function vtBox(k,title,first,done,last){
   const st=stFor(k),h=(typeof VT!=="undefined"&&VT[vk])||(st&&st.vt)||"",extra=stInner(k);if(!h&&!extra)return"";
   const body=h.replace(/^(?:[ \t]*\[\[\w+\]\][ \t]*)+$/gm,line=>`<div class="vt-figs">${line.match(/\w+(?=\]\])/g).map(vtFig).join("")}</div>`);
   return`<details class="vt"${vtOpen?" open":""}><summary><div><span class="eyebrow">Deep dive · from your course summaries</span><h3>Vertiefung: ${title}</h3></div><span class="tg"></span></summary>
-  <div class="vt-body">${body}${extra}
+  <div class="vt-body">${efVt(k,body+extra)}
   <div class="vt-foot"><button class="btn" data-act="prev" ${first?"disabled":""}>Back</button><button class="btn primary" data-act="next">${done?(last?"Done":"Next"):(last?"Got it":"Got it, next")}</button></div></div></details>`}
 
 /* Study blocks (data in ST / RECAP) */
@@ -2798,7 +2936,7 @@ function exBox(mi){const L=typeof EX!=="undefined"&&EX[mi];if(!L||!L.length)retu
   const done=L.filter((_,i)=>S.ex[`x:${mi}:${i}`]).length;
   return`<details class="vt ex"${exOpen?" open":""}><summary><div><span class="eyebrow">Practice · tutorials, textbook &amp; past exam</span><h3>Exercises: Module ${mi+1}</h3><span class="ex-ct">${L.length} exercises · ${done} solved</span></div><span class="tg"></span></summary><div class="vt-body">
   <p class="vt-cap">Exercises from your tutorial sheets, the textbook problem sets and the 2021 take-home exam, with full solutions. Try each one first, then open the solution. Work out calculations and drawings on paper, then open the solution and compare. Tap “I got it right” to mark an exercise as solved (green number).</p>
-  ${L.map((x,i)=>{const k=`x:${mi}:${i}`;return`<details class="ex-item${S.ex[k]?" solved":""}"><summary><span class="ex-n">${i+1}</span><span class="ex-t">${x.t}</span><span class="ex-src">${x.src}</span></summary>${ytHtml(k,x)}</details>`}).join("")}
+  ${L.map((x,i)=>{const k=`x:${mi}:${i}`;return`<details class="ex-item${S.ex[k]?" solved":""}"><summary><span class="ex-n">${i+1}</span><span class="ex-t">${x.t}</span><span class="ex-src">${x.src}</span>${efX(x.src)}</summary>${ytHtml(k,x)}</details>`}).join("")}
   </div></details>`}
 function exSolved(box){const k=box.dataset.yt;if(!k.startsWith("x:"))return;S.ex=S.ex||{};if(!S.ex[k]){S.ex[k]=1;save()}
   const it=box.closest(".ex-item");if(it)it.classList.add("solved");const ex=box.closest(".ex"),ct=ex&&ex.querySelector(".ex-ct");
